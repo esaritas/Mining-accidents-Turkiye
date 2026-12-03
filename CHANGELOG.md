@@ -6,6 +6,22 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Quieter map (2026-12-03)
+
+- **Provinces are shaded by the number of published records** the filters
+  leave in them (classes 1, 2, 3-4, 5-9, 10+), in place of the death circles.
+  Deaths stay in the side panel and the tooltips. The caption says that a
+  darker shade means more records in this register, not a more dangerous
+  province.
+- **Site marks are one small diamond per province** with a white outline, so
+  they read on every shade; how many sites a province holds is in the tooltip.
+  Environmental triangles no longer sit on top of a site mark.
+- **Fewer labels:** only the selected province and those with three or more
+  records are named. "Location precision" adds a dot for each record with
+  facility-level coordinates.
+- **The period maps use the same shading.** Decision recorded as implementation
+  note I in `docs/open_questions.md`.
+
 ### Natural Turkish and plainer English (2026-12-03, second pass)
 
 - **Turkish rewritten for natural usage, not word for word.** "Register" is now

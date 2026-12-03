@@ -196,7 +196,7 @@
   .sm-item:hover { border-color: var(--baseline); }
   .sm-item.is-sel { border-color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--ink-1); }
   .sm-item svg { display: block; width: 100%; height: auto; }
-  .sm-prov { fill: #eceef1; stroke: #d6d9dd; stroke-width: 1.4; }
+  .sm-prov { fill: #eceef1; stroke: #fff; stroke-width: 1.4; }
   .sm-prov.on { fill: #dfe2e6; }
   .sm-mark { fill: var(--loss); fill-opacity: .9; stroke: var(--surface-1); stroke-width: 2.4; }
   .sm-label { font-size: 12.5px; color: var(--ink-1); font-weight: 600; }
@@ -348,23 +348,29 @@
   .tr-prov { fill:#e9eef0; stroke:#fff; stroke-width:1.3; }
   .tr-prov.has-data { fill:#e1e7e9; }
   .tr-prov.is-selected { stroke:var(--ink-1); stroke-width:2.5; }
-  .research-circle { fill:#ad333b; fill-opacity:.65; stroke:#85272e; stroke-width:1; }
-  .research-circle.province-level { fill:#fff; fill-opacity:.8; stroke:var(--loss); stroke-dasharray:3 2; }
-  .research-circle.located { fill:var(--loss); stroke:#fff; }
+  /* Province shading carries the record count; marks sit on top with a white
+     outline so they read on the darkest class as well as the lightest. */
+  .prov-outline { fill:none; stroke:var(--ink-1); stroke-width:2.5; pointer-events:none; }
+  .loc-dot { fill:var(--ink-1); stroke:#fff; stroke-width:1.8; }
+  .mark-wrap .hit, .svg-site .hit, .svg-env .hit { fill:transparent; stroke:none; }
+  .env-symbol { paint-order:stroke; }
+  .svg-env .env-symbol { filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
   .map-label { font:13px system-ui,sans-serif; font-weight:600; fill:var(--ink-1);
     paint-order:stroke; stroke:white; stroke-width:3.5; stroke-linejoin:round; pointer-events:none; }
-  /* Legend: the size key is a nested-circle key that keeps its own column, so
-     it cannot stretch the category rows to its height the way three circles
-     side by side did. The site keys sit beside it while there is room. */
+  /* Legend: the colour key is a row of five swatches with the class under
+     each. The site keys sit beside it while there is room. */
   .maplegend { display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px 24px;
     border-top:1px solid var(--grid); padding-top:12px; font-size:12px; }
   .maplegend .lg-row { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; }
-  .maplegend .lg-size svg { display:block; }
+  .maplegend .lg-classes { display:inline-flex; gap:2px; }
+  .maplegend .lg-class { display:flex; flex-direction:column; align-items:center; gap:3px;
+    min-width:34px; color:var(--ink-muted); font-size:11px; }
+  .maplegend .lg-class i { display:block; width:34px; height:12px; }
   .maplegend .lg-sites { display:flex; flex-direction:column; gap:8px; flex:1 1 340px; }
   .maplegend .lg-note { color:var(--ink-muted); }
   @media (max-width:700px) { .maplegend .lg-sites { flex-basis:100%; } }
-  .maplegend .key-circle { width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--loss);vertical-align:middle; }
-  .maplegend .key-circle.hollow { background:white;border:1.5px dashed var(--loss); }
+  .maplegend .key-dot { width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--ink-1);
+    border:1.5px solid #fff;box-shadow:0 0 0 1px var(--grid);vertical-align:middle; }
   .smallmults { margin-top:16px; }
   .sm-item { border:1px solid var(--grid); background:#f8fafb; padding:12px; }
   .sm-item.is-sel { border-color:var(--loss); }

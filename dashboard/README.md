@@ -8,13 +8,14 @@ browser, so the local page and the published artifact render identically.
 **Cartography.** Province rings from the payload (`provinces_geo`, Natural
 Earth 10m admin-1, public domain) are projected with an **Albers Equal Area
 Conic** fitted to Türkiye (standard parallels 37.5°N/41.5°N). Equal-area is
-required because the map fills areas with colour. Counts are carried by
-**proportional carnation marks** (area scales with the number of people, one
-fixed reference maximum so marks stay comparable while filtering), not by the
-province fill; a "Shaded provinces" view is available as a secondary encoding
-with fixed breaks 1/5/20/50/300+. Records whose sources publish no coordinates
-are drawn as **hollow** marks on a computed interior point of their province and
-are never exact pins — see implementation note G in `docs/open_questions.md`.
+required because the map fills areas with colour. Each province is **shaded by
+the number of published records** the filters leave in it, with fixed classes
+1, 2, 3-4, 5-9 and 10+ so a shade means the same thing while filtering; deaths
+are given in the side panel and the tooltips. Documented sites are one
+fixed-size diamond per province on top of the shading, and environmental
+records are triangles. The "Location precision" view adds a dot for each record
+with facility-level coordinates; no other record is drawn as a point. See
+implementation notes G to I in `docs/open_questions.md`.
 
 ```
 make db && make ingest REVIEWER="<your name>"   # populate via the pipeline
@@ -51,8 +52,8 @@ review"), never as data points.
 
 - **Precision semantics.** Every coordinate ships with `coordinate_precision`.
   A point with precision worse than `facility_approximate` must never be
-  rendered as an exact pin; current markers are circle areas labeled
-  facility-approximate in both caption and popups. `location_uncertainty_m`,
+  rendered as an exact pin; the facility-level dots are labelled
+  facility-approximate in the caption and popups. `location_uncertainty_m`,
   where present, should drive marker radius.
 - **Uncertainty display duties.** Casualty figures carry `casualty_status` and
   are never presented as settled when `initial`/`disputed`; assertion statuses

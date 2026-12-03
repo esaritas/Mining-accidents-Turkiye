@@ -46,6 +46,18 @@ test('sites are grouped per province, unplaceable sites stay listed, sites-only 
   assert.match(page.document.querySelector('#sites-table tbody').textContent, /TEST saha B/);
 });
 
+test('provinces carry the record count as a shade, with no death circles', t => {
+  const page = boot(t, { data: fixture() });
+  const shaded = [...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill);
+  assert.equal(shaded.length, 2, 'each province with a record is shaded');
+  assert.equal(page.document.querySelectorAll('#map circle.research-circle, #map .loc-dot').length, 0);
+  assert.equal(page.document.querySelectorAll('#maplegend .lg-class').length, 5);
+  assert.match(page.document.getElementById('maplegend').textContent, /Published records in the province/);
+  page.document.querySelector('[data-layer="sites"]').click();
+  assert.equal([...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill).length, 0,
+    'the sites layer leaves provinces unshaded');
+});
+
 test('timeline exposes small incidents and policies by year and can focus the map', t => {
   const data = fixture();
   data.policy_events = [{ date: '2099-06-01', kind: 'law', label_en: 'TEST policy',

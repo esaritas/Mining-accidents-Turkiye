@@ -417,7 +417,6 @@
   // Equal-area is the correct family for any map that fills areas with colour;
   // the previous equirectangular projection sheared the country ~10% from
   // north to south. Geometry is display-only, never evidence.
-  const CARN_D = "M12 1.5 L14.4 5.2 L17.8 3.4 L18.4 7.3 L22.3 8 L20.5 11.6 C18.8 15 15.6 16.8 12 16.8 C8.4 16.8 5.2 15 3.5 11.6 L1.7 8 L5.6 7.3 L6.2 3.4 L9.6 5.2 Z M9 16.3 L15 16.3 L13.3 22.3 L10.7 22.3 Z M11.2 21.8 L12.8 21.8 L12.8 34.5 L11.2 34.5 Z M12.8 27.5 C15.4 26.8 17 24.8 17.5 22.6 C14.9 23.3 13.3 25.3 12.8 27.5 Z";
   const RAD = Math.PI / 180;
   const _p1 = 37.5 * RAD, _p2 = 41.5 * RAD, _p0 = 39.0 * RAD, _l0 = 35.2 * RAD;
   const _n = (Math.sin(_p1) + Math.sin(_p2)) / 2;
@@ -507,40 +506,25 @@
   })();
 
   // --- classification -------------------------------------------------------
-  // Fixed breaks (comparable while filtering), re-cut to the real distribution:
-  // the old 100-299 class was empty and 427 vs 304 shared one shade.
-  const BREAKS = [1, 5, 20, 50, 300];
-  const RAMP = ["#f6ddda", "#eab5b0", "#d97f77", "#c24a42", "#99231d"];
-  const rampColor = d => {
-    if (!d || d <= 0) return null;
+  // Provinces are shaded by how many published records the current filters
+  // leave in them (project owner, 2026-12-03). One colour per province in
+  // place of a bubble keeps the site and environmental marks readable on top.
+  // The classes are fixed and cut to the register's own spread (most
+  // provinces hold one or two records, one holds fourteen), so a shade means
+  // the same thing while filtering. Deaths stay in the tooltip and the panel.
+  const REC_BREAKS = [1, 2, 3, 5, 10];
+  const REC_RAMP = ["#f6d9d3", "#eeb3a8", "#e0897b", "#c85a4d", "#9e3128"];
+  const recColor = n => {
+    if (!n || n <= 0) return null;
     let k = 0;
-    for (let i = 0; i < BREAKS.length; i++) if (d >= BREAKS[i]) k = i;
-    return RAMP[k];
+    for (let i = 0; i < REC_BREAKS.length; i++) if (n >= REC_BREAKS[i]) k = i;
+    return REC_RAMP[k];
   };
-  const breakLabels = () => BREAKS.map((b, i) =>
-    i === BREAKS.length - 1 ? fmt.format(b) + "+" : fmt.format(b)).join(" · ");
-
-  // Proportional symbols: area scales with the number of people, so the linear
-  // size scales with the square root. The reference maximum is fixed over the
-  // whole register (not the filtered subset) so marks stay comparable while
-  // filtering. A small floor keeps single-death marks visible; the size legend
-  // shows what each step means.
-  const MARK_MIN = 7, MARK_MAX = 46;
-  const PROV_MAX = (() => {
-    const m = new Map();
-    for (const i of incidents)
-      if (i.province_code)
-        m.set(i.province_code, (m.get(i.province_code) || 0) + (i.fatalities_current || 0));
-    return Math.max(1, ...m.values());
-  })();
-  const markSize = d =>
-    !d || d <= 0 ? MARK_MIN : Math.max(MARK_MIN, MARK_MAX * Math.sqrt(d / PROV_MAX));
-
-  function carnationMark(x, y, h, cls, attrs) {
-    const s = h / 36;
-    return `<g class="${cls}" ${attrs} transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(3)}) translate(-12,-18)">` +
-      `<path d="${CARN_D}"></path></g>`;
-  }
+  const recClassLabels = () => REC_BREAKS.map((b, i) => {
+    const next = REC_BREAKS[i + 1];
+    if (next === undefined) return fmt.format(b) + "+";
+    return next - 1 === b ? fmt.format(b) : `${fmt.format(b)}-${fmt.format(next - 1)}`;
+  });
 
   // Who the sources say held or ran the mine, written the same way wherever it
   // appears: the map tip, the records table and the record detail. The
@@ -657,127 +641,104 @@
   function renderSvgMap(fi, fs) {
     const el = document.getElementById("map");
     const stats = provinceStats(fi, fs);
-    const byId = new Map(fi.map(i=>[i.public_incident_id,i]));
+    const byId = new Map(fi.map(i => [i.public_incident_id, i]));
     const showAcc = state.layer !== "sites", showSites = state.layer !== "accidents";
-    const precisionView = state.view === "locations";
-    const radius = d => 42 * Math.sqrt(Math.max(d,0) / PROV_MAX);
-    let parts = Object.keys(GEO.paths).map(code=>{
-      const e=stats.get(code);
-      return `<path class="tr-prov${e?.records ? " has-data" : ""}${state.province===code ? " is-selected" : ""}" data-prov="${html(code)}" tabindex="0" role="button" aria-label="${html(provinceName(code))}" d="${GEO.paths[code]}"><title>${html(provinceName(code))}</title></path>`;
+    const precisionView = showAcc && state.view === "locations";
+    // The province is the accident layer: its fill carries the record count.
+    const parts = Object.keys(GEO.paths).map(code => {
+      const e = stats.get(code), n = e?.records || 0;
+      const fill = showAcc ? recColor(n) : null;
+      const label = provinceName(code) + (showAcc && n ? ": " + tf("sum_records", { n }) : "");
+      return `<path class="tr-prov${n ? " has-data" : ""}${state.province === code ? " is-selected" : ""}" ` +
+        (fill ? `style="fill:${fill}" ` : "") +
+        `data-prov="${html(code)}" tabindex="0" role="button" aria-label="${html(label)}" ` +
+        `d="${GEO.paths[code]}"><title>${html(label)}</title></path>`;
     });
-    const circle = (x,y,d,attr,label,cls) => `<g class="mark-wrap" ${attr} tabindex="0" role="button" aria-label="${html(label)}"><circle class="hit" cx="${x}" cy="${y}" r="${Math.max(radius(d),18)}" fill="transparent"></circle><circle class="research-circle ${cls}" cx="${x}" cy="${y}" r="${radius(d)}"></circle><title>${html(label)}</title></g>`;
-    // Site groupings are needed before the province labels are placed, so a
-    // label is never printed over a marker it would make unreadable.
+    // Neighbours are drawn after a selected province and would cover half its
+    // outline; the outline is drawn again on top, and ignores the pointer.
+    if (state.province && GEO.paths[state.province])
+      parts.push(`<path class="prov-outline" d="${GEO.paths[state.province]}"></path>`);
     // Sites are shown per province, one mark each, whether or not the source
-    // published coordinates (project owner, 2026-10-22). Plotting some sites
-    // at a facility and others on a province anchor made the reader decode a
-    // distinction they do not need, and put two kinds of mark on one layer.
+    // published coordinates (project owner, 2026-10-22).
     const coarse = new Map();
     if (showSites) for (const site of fs) {
       if (!GEO.anchors[site.province_code]) continue;
       if (!coarse.has(site.province_code)) coarse.set(site.province_code, []);
       coarse.get(site.province_code).push(site);
     }
-    if(showAcc) {
-      for(const [code,e] of [...stats].sort((a,b)=>b[1].deaths-a[1].deaths)) {
-        const d=precisionView ? e.unlocatedDeaths : e.deaths;
-        const anchor=GEO.anchors[code];
-        if(!anchor || !d) continue;
-        const label=`${provinceName(code)}: ${fmt.format(d)} · ${precisionView ? t("key_coarse") : t("key_province")}`;
-        parts.push(circle(...anchor,d,`data-prov-mark="${html(code)}"`,label,precisionView ? "province-level" : "province-total"));
-      }
-      if(precisionView) for(const i of fi.filter(hasFacilityLocation)) {
-        parts.push(circle(...GEO.project(i.latitude,i.longitude),i.fatalities_current || 0,
-          `data-id="${html(i.public_incident_id)}"`,`${displayTitle(i)}: ${i.fatalities_current}${casualtyLabel(i) ? " · " + casualtyLabel(i) : ""}`,"located"));
-      }
-      // A few labels orient the reader. A label is dropped when it would touch
-      // another label or any marker: fewer legible names beat more unreadable
-      // ones. The selected province is placed first so it always keeps its name.
-      const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-      const boxes=[];
-      for(const [code,e] of stats) {
-        const a=GEO.anchors[code], d=precisionView ? e.unlocatedDeaths : e.deaths;
-        if(!a || !d) continue;
-        const r=radius(d); boxes.push([a[0]-r,a[1]-r,a[0]+r,a[1]+r,code]);
-      }
-      for(const [code,list] of coarse) {
-        const [x,y]=GEO.anchors[code], r=siteRadius(list.length)+2;
-        boxes.push([x-r,y-r,x+r,y+r]);
-      }
-      const ordered=[...stats].sort((a,b)=>
-        (b[0]===state.province)-(a[0]===state.province) || b[1].deaths-a[1].deaths);
-      for(const [code,e] of ordered) {
-        const a=GEO.anchors[code];
-        if(!a || !e.records || (e.deaths<10 && code!==state.province)) continue;
-        // Below, above, right, left of the circle: the first place that
-        // touches nothing. The provinces with the most recorded deaths are
-        // placed first, so they are the last to lose their name.
-        const label=provinceName(code),r=radius(e.deaths),half=label.length*3.7+7;
-        const spots=[
-          [a[0], a[1]+r+17, "middle"], [a[0], a[1]-r-8, "middle"],
-          [a[0]+r+6+half, a[1]+5, "middle"], [a[0]-r-6-half, a[1]+5, "middle"],
-          [a[0]+r*.75+half, a[1]+r*.75+14, "middle"], [a[0]-r*.75-half, a[1]+r*.75+14, "middle"],
-          [a[0]+r*.75+half, a[1]-r*.75-4, "middle"], [a[0]-r*.75-half, a[1]-r*.75-4, "middle"],
-        ];
-        // A circle is tested as its bounding square, whose corners are empty.
-        // The four diagonal places sit in those corners, so they are not
-        // tested against the province's own circle.
-        const spot=spots.find(([x,y],k)=>!boxes.some(b=>
-          !(k>=4 && b[4]===code) && hit([x-half,y-14,x+half,y+6],b)));
-        if(!spot) continue;
-        const [x,y]=spot;
-        boxes.push([x-half,y-14,x+half,y+6]);
-        parts.push(`<text class="map-label" x="${x}" y="${y}" text-anchor="middle">${html(label)}</text>`);
-      }
+    const marks = [];
+    const boxes = [];
+    if (precisionView) for (const i of fi.filter(hasFacilityLocation)) {
+      const [x, y] = GEO.project(i.latitude, i.longitude);
+      const label = `${displayTitle(i)}: ${i.fatalities_current}` +
+        (casualtyLabel(i) ? " · " + casualtyLabel(i) : "");
+      boxes.push([x - 6, y - 6, x + 6, y + 6]);
+      marks.push(`<g class="mark-wrap" data-id="${html(i.public_incident_id)}" tabindex="0" role="button" aria-label="${html(label)}">` +
+        `<circle class="hit" cx="${x}" cy="${y}" r="12"></circle>` +
+        `<circle class="loc-dot" cx="${x}" cy="${y}" r="5"></circle><title>${html(label)}</title></g>`);
     }
-    // Draw sites last so province death circles cannot obscure them. Exact
-    // coordinate duplicates share one marker; no geographic jitter is invented.
-    if (showSites) {
-      for (const [code, list] of coarse) {
-        const [x,y] = GEO.anchors[code];
-        const label = `${provinceName(code)}: ${tf("site_n", { n: list.length })}`;
-        parts.push(`<g class="svg-site" data-sitekey="${html(list.map(s=>s.ref).join("|"))}" tabindex="0" role="button" aria-label="${html(label)}">` +
-          `<circle class="hit" cx="${x}" cy="${y}" r="${Math.max(siteRadius(list.length) + 6, 13)}" fill="transparent"></circle>` +
-          `${siteSymbol(x, y, list)}<title>${html(label)}</title></g>`);
-      }
+    for (const [code, list] of coarse) {
+      const [x, y] = GEO.anchors[code];
+      const label = `${provinceName(code)}: ${tf("site_n", { n: list.length })}`;
+      boxes.push([x - SITE_R, y - SITE_R, x + SITE_R, y + SITE_R]);
+      marks.push(`<g class="svg-site" data-sitekey="${html(list.map(s => s.ref).join("|"))}" tabindex="0" role="button" aria-label="${html(label)}">` +
+        `<circle class="hit" cx="${x}" cy="${y}" r="13"></circle>` +
+        `${siteSymbol(x, y, list)}<title>${html(label)}</title></g>`);
     }
-    // Environmental records, drawn last and never in red: on this map red
-    // means a person died, and these records count no deaths. A record with
-    // no coordinates is anchored on its province, like an unlocated accident.
+    // Environmental records are never red: on this map red means a person
+    // died, and these records count no deaths. A record with no coordinates
+    // sits beside its province's site mark rather than on top of it.
     for (const e of ENV()) {
-      const point = (e.latitude != null && e.longitude != null)
-        ? GEO.project(e.latitude, e.longitude)
-        : GEO.anchors[e.province_code];
+      const exact = e.latitude != null && e.longitude != null;
+      let point = exact ? GEO.project(e.latitude, e.longitude) : GEO.anchors[e.province_code];
       if (!point) continue;
+      if (!exact && coarse.has(e.province_code)) point = [point[0] + 2 * SITE_R + 4, point[1]];
       const [x, y] = point;
-      const exact = e.latitude != null;
       const label = `${e.public_incident_id} · ${LANG === "tr"
         ? (e.canonical_title_tr || "") : (e.canonical_title_en || e.canonical_title_tr || "")}`;
-      parts.push(`<g class="svg-env" data-envid="${html(e.public_incident_id)}" tabindex="0" ` +
+      boxes.push([x - 8, y - 8, x + 8, y + 8]);
+      marks.push(`<g class="svg-env" data-envid="${html(e.public_incident_id)}" tabindex="0" ` +
         `role="button" aria-label="${html(label)}">` +
-        `<circle class="hit" cx="${x}" cy="${y}" r="13" fill="transparent"></circle>` +
-        `<path class="env-symbol" d="M${x},${y-7} L${x+7},${y+5} L${x-7},${y+5} Z" ` +
+        `<circle class="hit" cx="${x}" cy="${y}" r="13"></circle>` +
+        `<path class="env-symbol" d="M${x},${y - 7} L${x + 7},${y + 5} L${x - 7},${y + 5} Z" ` +
         `fill="${exact ? "var(--c-mineral)" : "none"}" stroke="var(--c-mineral)" ` +
         `stroke-width="2.4" stroke-linejoin="round"></path>` +
         `<title>${html(label)}</title></g>`);
     }
-    el.innerHTML=`<svg viewBox="-20 -20 ${GEO.W+40} ${GEO.H+60}" role="group" aria-label="${t("aria_map")}">${parts.join("")}</svg>`;
-    bindMapInteraction(el,stats,byId,fs);
+    // A few names orient the reader: the selected province, then those in the
+    // darker classes. A name is dropped when it would touch a mark or another
+    // name; fewer legible names beat more unreadable ones.
+    if (showAcc) {
+      const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+      const ordered = [...stats].filter(([code, e]) =>
+        GEO.anchors[code] && (code === state.province || e.records >= REC_BREAKS[2]))
+        .sort((a, b) => (b[0] === state.province) - (a[0] === state.province) || b[1].records - a[1].records);
+      for (const [code] of ordered) {
+        const a = GEO.anchors[code], label = provinceName(code), half = label.length * 3.7 + 6;
+        const spots = [[a[0], a[1] + SITE_R + 16], [a[0], a[1] - SITE_R - 6],
+          [a[0] + SITE_R + 6 + half, a[1] + 5], [a[0] - SITE_R - 6 - half, a[1] + 5]];
+        const spot = spots.find(([x, y]) => !boxes.some(b => hit([x - half, y - 13, x + half, y + 4], b)));
+        if (!spot) continue;
+        const [x, y] = spot;
+        boxes.push([x - half, y - 13, x + half, y + 4]);
+        marks.push(`<text class="map-label" x="${x}" y="${y}" text-anchor="middle">${html(label)}</text>`);
+      }
+    }
+    el.innerHTML = `<svg viewBox="-20 -20 ${GEO.W + 40} ${GEO.H + 60}" role="group" aria-label="${t("aria_map")}">${parts.join("")}${marks.join("")}</svg>`;
+    bindMapInteraction(el, stats, byId, fs);
     renderMapLegend(fs);
     renderMapSummary(fi, fs);
   }
-  // One symbol for every site, sized by how many sites it stands for and
-  // coloured by what they produce. Four shapes for mine, quarry and context
-  // type, plus a dashed box carrying a printed number for province groups,
-  // put five visual vocabularies on one map; the type and the names now live
-  // in the tooltip, where there is room to say them properly.
-  const siteRadius = n => 7 + Math.min(n - 1, 6) * 1.8;
+  // One small mark per province for its documented sites, coloured by what
+  // most of them produce. It is a diamond because a circle on this map would
+  // read as an accident, and it has one size: how many sites a province holds
+  // is in the tooltip, and sized marks competed with the province colours.
+  const SITE_R = 6.5;
   function siteSymbol(x, y, list) {
     const sites = Array.isArray(list) ? list : [list];
     // A province can hold more than one kind of mine. The mark takes the
     // colour of whatever most of its sites produce, and the tooltip lists
-    // every one of them: a separate "mixed" colour made a third of the map a
-    // category that means nothing on its own.
+    // every one of them.
     const tally = new Map();
     for (const site of sites) {
       const g = groupOf(site);
@@ -786,10 +747,7 @@
     const ranked = [...tally.entries()].sort((a, b) => b[1] - a[1]);
     const colour = ranked.length && (ranked.length === 1 || ranked[0][1] > ranked[1][1])
       ? GROUP_HEX[ranked[0][0]] : GROUP_HEX.other;
-    const r = siteRadius(sites.length);
-    // A diamond, not a circle: a circle on this map is an accident, and the
-    // two layers should never be read as one. Size carries how many sites
-    // the province holds; the names are in the tooltip.
+    const r = SITE_R;
     return `<path class="site-symbol" d="M${x},${y - r} L${x + r},${y} ` +
       `L${x},${y + r} L${x - r},${y} Z" fill="${colour}"></path>`;
   }
@@ -866,10 +824,8 @@
             : "") +
           `<div class="t-meta">${html(i.public_incident_id)} · ${t("loc_approx")}</div>`;
       }
-      const code = hit.dataset.provMark || hit.dataset.prov;
-      const e = stats.get(code);
-      return provinceTipHtml(code, e) +
-        (hit.dataset.provMark ? `<div class="t-meta">${t(state.view === "locations" ? "key_coarse" : "key_province")}</div>` : "");
+      const code = hit.dataset.prov;
+      return provinceTipHtml(code, stats.get(code));
     };
 
     const place = (cx, cy) => {
@@ -912,7 +868,7 @@
       const box = hit.getBoundingClientRect();
       tipPinned = true;
       show(hit, ev.clientX || box.left + box.width / 2, ev.clientY || box.top + box.height / 2);
-      const code = hit.dataset.prov || hit.dataset.provMark;
+      const code = hit.dataset.prov;
       if (code) selectProvince(code);
     });
     svgEl.addEventListener("keydown", ev => {
@@ -923,7 +879,7 @@
       const box = hit.getBoundingClientRect();
       tipPinned = true;
       show(hit, box.left + box.width / 2, box.top + box.height / 2);
-      const code = hit.dataset.prov || hit.dataset.provMark;
+      const code = hit.dataset.prov;
       if (code) selectProvince(code);
     });
     svgEl.addEventListener("focusin", ev => {
@@ -958,75 +914,40 @@
   }
 
   // --- legend ---------------------------------------------------------------
-  // Nested circles sharing a baseline: the standard proportional-symbol key.
-  // It costs the height of the largest circle once, instead of three circles
-  // side by side stretching every other legend item to match.
-  function sizeKey() {
-    const levels=[1,50,200].filter(d=>d<=PROV_MAX);
-    if(!levels.length) return "";
-    const k=matchMedia("(max-width: 640px)").matches ? .62 : 1;
-    const r=d=>42*k*Math.sqrt(d/PROV_MAX), R=r(levels.at(-1)), pad=7;
-    const body=levels.map(d=>{
-      const rr=r(d),cy=pad+2*R-rr,cx=pad+R,ty=cy-rr;
-      return `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="var(--loss)" fill-opacity=".14" stroke="var(--loss)" stroke-opacity=".75"></circle>`+
-        `<line x1="${cx}" y1="${ty}" x2="${pad+2*R+7}" y2="${ty}" stroke="var(--grid)"></line>`+
-        `<text x="${pad+2*R+11}" y="${ty+4}" fill="var(--ink-muted)" style="font:11px system-ui,sans-serif">${fmt.format(d)}</text>`;
-    }).join("");
-    return `<span class="lg-size"><svg width="${Math.ceil(2*R+56)}" height="${Math.ceil(2*R+pad+3)}" aria-hidden="true">${body}</svg></span>`;
+  // The colour key reads as a scale: five swatches in a row, each with its
+  // class printed under it.
+  function recordKey() {
+    const labels = recClassLabels();
+    return `<span class="lg-classes">` + REC_RAMP.map((c, k) =>
+      `<span class="lg-class"><i style="background:${c}"></i>${labels[k]}</span>`).join("") +
+      `</span>`;
   }
-  const coarseCounts = fs => {
-    const counts = new Map();
-    for (const s of fs) {
-      if (!s.province_code) continue;
-      counts.set(s.province_code, (counts.get(s.province_code) || 0) + 1);
-    }
-    return counts;
-  };
   function renderMapLegend(fs) {
     // A phone gets the same key in fewer words: the legend was taller than the
-    // map it explains. What is dropped is the size key, which a tap answers
-    // better than a swatch can.
+    // map it explains.
     const tight = matchMedia("(max-width: 640px)").matches;
-    const accLegend = `<div class="lg-row"><span>${t("lg_size")}</span>${sizeKey()}`+
-      `<span>${t(state.view==="locations" ? "key_located" : "key_province")}</span>`+
-      (state.view==="locations" ? `<span><i class="key-circle hollow"></i> ${t("key_coarse")}</span>` : "")+
+    const accLegend = `<div class="lg-row"><span>${t("lg_records")}</span>${recordKey()}` +
+      (state.view === "locations" ? `<span><i class="key-dot"></i> ${t("key_located")}</span>` : "") +
       `</div>`;
-    const colorKey = ["coal","metal","mineral","other"].map(group =>
+    const colorKey = ["coal", "metal", "mineral", "other"].map(group =>
       `<span><i class="comm-chip round" style="background:${GROUP_HEX[group]}"></i>` +
       `${t(tight ? "lg_" + group + "_s" : "lg_" + group)} ` +
-      `(${fs.filter(s=>groupOf(s)===group).length})</span>`).join("");
-    // How many sites a circle stands for, read from its size rather than from
-    // a printed number. Counts are small, so two steps are the whole scale.
-    const biggest = Math.max(1, ...[...coarseCounts(fs).values()]);
-    const sizeSteps = biggest > 1 ? [1, biggest] : [1];
-    // The key is drawn with the mark's own shape, at the mark's own sizes.
-    const rMax = siteRadius(sizeSteps.at(-1)), step = 2 * rMax + 8;
-    const siteSizeKey = `<span class="lg-sitesize">` +
-      `<svg viewBox="0 ${-rMax - 2} ${sizeSteps.length * step} ${2 * rMax + 18}" ` +
-      `aria-hidden="true">` +
-      sizeSteps.map((n, k) => {
-        const cx = k * step + step / 2, r = siteRadius(n);
-        return `<path d="M${cx},${-r} L${cx + r},0 L${cx},${r} L${cx - r},0 Z" ` +
-          `fill="var(--site)"></path>` +
-          `<text x="${cx}" y="${rMax + 13}" text-anchor="middle" fill="var(--ink-muted)" ` +
-          `style="font:10px system-ui,sans-serif">${n}</text>`;
-      }).join("") +
-      `</svg>${t("lg_site_size")}</span>`;
+      `(${fs.filter(s => groupOf(s) === group).length})</span>`).join("");
     const typeKey = `<span><svg class="lg-sym" viewBox="-9 -9 18 18" aria-hidden="true">` +
-      `<path d="M0,-7 L7,0 L0,7 L-7,0 Z" fill="var(--site)"></path></svg>` +
+      `<path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0 Z" fill="var(--site)" stroke="#fff" stroke-width="1.6"></path></svg>` +
       `${t(tight ? "site_group_key_s" : "site_group_key")}</span>`;
-    // The environmental key sits apart from the carnations and the site
-    // symbols, because it counts a different thing.
+    // The environmental key sits apart from the site symbols, because it
+    // counts a different thing.
     const envKey = ENV().length
       ? `<span><svg class="lg-sym" viewBox="-11 -11 22 22" aria-hidden="true">` +
         `<path d="M0,-7 L7,5 L-7,5 Z" fill="var(--c-mineral)" stroke="var(--c-mineral)" ` +
         `stroke-width="2" stroke-linejoin="round"></path></svg>` +
         `${tf("lg_env", { n: ENV().length })}</span>`
       : "";
-    document.getElementById("maplegend").innerHTML = (state.layer!=="sites" ? accLegend : "")+
-      (state.layer!=="accidents"
+    document.getElementById("maplegend").innerHTML = (state.layer !== "sites" ? accLegend : "") +
+      (state.layer !== "accidents"
         ? `<div class="lg-sites"><div class="site-key">${colorKey}</div>` +
-          `<div class="site-key">${tight ? "" : siteSizeKey}${typeKey}${envKey}</div></div>`
+          `<div class="site-key">${typeKey}${envKey}</div></div>`
         : (envKey ? `<div class="lg-sites"><div class="site-key">${envKey}</div></div>` : ""));
   }
 
@@ -1040,38 +961,25 @@
   function renderSmallMultiples() {
     const host = document.getElementById("smallmults");
     if (!host) return;
-    const eraMax = (() => {
-      let m = 1;
-      for (let k = 0; k < 4; k++) {
-        const per = new Map();
-        for (const i of incidents) {
-          if (eraOf(i) !== k || !i.province_code) continue;
-          per.set(i.province_code, (per.get(i.province_code) || 0) + (i.fatalities_current || 0));
-        }
-        for (const v of per.values()) if (v > m) m = v;
-      }
-      return m;
-    })();
     host.innerHTML = [0, 1, 2, 3].map(k => {
       const list = incidents.filter(i => eraOf(i) === k && (!state.province || i.province_code===state.province) && (!state.mechanism || mechanismsOf(i.public_incident_id).some(c=>c.code===state.mechanism)));
       const deaths = list.reduce((a, i) => a + (i.fatalities_current || 0), 0);
       const per = new Map();
       for (const i of list) {
         if (!i.province_code) continue;
-        per.set(i.province_code, (per.get(i.province_code) || 0) + (i.fatalities_current || 0));
+        per.set(i.province_code, (per.get(i.province_code) || 0) + 1);
       }
-      const provs = Object.keys(GEO.pathsSimple).map(code =>
-        `<path class="sm-prov${per.has(code) ? " on" : ""}" d="${GEO.pathsSimple[code]}"></path>`).join("");
-      const marks = [...per.entries()].map(([code, d]) => {
-        const a = GEO.anchors[code];
-        if (!a) return "";
-        const r = 55 * Math.sqrt(d / eraMax);
-        return `<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="var(--loss)" fill-opacity=".65"><title>${html(provinceName(code))}: ${d}</title></circle>`;
+      // Shaded with the main map's classes, so a colour means the same
+      // number of records on all five maps.
+      const provs = Object.keys(GEO.pathsSimple).map(code => {
+        const n = per.get(code);
+        return `<path class="sm-prov${n ? " on" : ""}"${n ? ` style="fill:${recColor(n)}"` : ""} ` +
+          `d="${GEO.pathsSimple[code]}">${n ? `<title>${html(provinceName(code))}: ${n}</title>` : ""}</path>`;
       }).join("");
       const [y0, y1] = ERA_RANGE(k);
       const sel = state.from === y0 && state.to === y1 ? " is-sel" : "";
       return `<button type="button" class="sm-item${sel}" data-era="${k}">` +
-        `<svg viewBox="0 0 ${GEO.W} ${GEO.H}" aria-hidden="true">${provs}${marks}</svg>` +
+        `<svg viewBox="0 0 ${GEO.W} ${GEO.H}" aria-hidden="true">${provs}</svg>` +
         `<span class="sm-label">${t("eras")[k]}</span>` +
         `<span class="sm-kind">${t("timeline_chapter_titles")[k]}</span>` +
         `<span class="sm-n">${tf("sm_people", { n: fmt.format(deaths) })}</span></button>`;
