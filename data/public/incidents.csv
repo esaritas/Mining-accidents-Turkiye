@@ -14,10 +14,10 @@ TR-MINE-2004-0002,"Maden kazası, Kastamonu (8 Eylül 2004)","Mine accident, Kas
 TR-MINE-2005-0001,"Maden kazası, Kütahya (21 Nisan 2005)","Mine accident, Kütahya (21 April 2005)",2005-04-21T00:00:00+03:00,,exact_date,in_scope,43,Kütahya,,,,,,,18,,,
 TR-MINE-2006-0001,"Maden kazası, Balıkesir (1 Haziran 2006)","Mine accident, Balıkesir (1 June 2006)",2006-06-01T00:00:00+03:00,,exact_date,in_scope,10,Balıkesir,,,,,,,17,,,
 TR-MINE-2009-0001,"Maden kazası, Bursa (10 Aralık 2009)","Mine accident, Bursa (10 December 2009)",2009-12-10T00:00:00+03:00,,exact_date,in_scope,16,Bursa,,,,,,,19,,,
-TR-MINE-2010-0001,Karadon Maden Kazası,2010 Zonguldak mine disaster,2010-05-17T00:00:00+03:00,,exact_date,in_scope,67,Zonguldak,,,41.485865,31.864072,facility_approximate,,30,11,,
-TR-MINE-2010-0002,Küçükdoğanca maden kazası,Küçükdoğanca mining accident,2010-07-07T00:00:00+03:00,,exact_date,in_scope,22,Edirne,,,,,,,3,,,
+TR-MINE-2010-0001,Karadon maden kazası,Karadon mine accident,2010-05-17T00:00:00+03:00,,exact_date,in_scope,67,Zonguldak,,,41.485865,31.864072,facility_approximate,,30,11,,
+TR-MINE-2010-0002,Küçükdoğanca maden kazası,Küçükdoğanca mine accident,2010-07-07T00:00:00+03:00,,exact_date,in_scope,22,Edirne,,,,,,,3,,,
 TR-MINE-2010-0003,"Maden kazası, Bursa (26 Ekim 2010)","Mine accident, Bursa (26 October 2010)",2010-10-26T00:00:00+03:00,,exact_date,in_scope,16,Bursa,,,,,,,2,,,
-TR-MINE-2010-0004,Odaköy maden kazası,Odaköy mining accident,2010-02-23T00:00:00+03:00,,exact_date,in_scope,10,Balıkesir,,,,,,,17,20,,revised
+TR-MINE-2010-0004,Odaköy maden kazası,Odaköy mine accident,2010-02-23T00:00:00+03:00,,exact_date,in_scope,10,Balıkesir,,,,,,,17,20,,revised
 TR-MINE-2010-0005,"Maden kazası, Uzunköprü, Edirne (22 Aralık 2010)","Mine accident, Uzunköprü, Edirne (22 December 2010)",2010-12-22T00:00:00+03:00,,exact_date,in_scope,22,Edirne,,,,,,,1,,,
 TR-MINE-2011-0001,"Çöllolar maden kazası, Afşin-Elbistan (Şubat 2011)","Çöllolar mine accident, Afşin-Elbistan (February 2011)",2011-02-06T00:00:00+03:00,2011-02-10T00:00:00+03:00,exact_date,in_scope,46,Kahramanmaraş,,,,,,,11,,,
 TR-MINE-2012-0001,"Maden kazası, Soma, Manisa (14 Eylül 2012)","Mine accident, Soma, Manisa (14 September 2012)",2012-09-14T00:00:00+03:00,,exact_date,in_scope,45,Manisa,,,,,,,1,,,
@@ -61,11 +61,11 @@ TR-MINE-2021-0007,"Maden kazası, Soma, Manisa (Mayıs 2021)","Mine accident, So
 TR-MINE-2021-0008,"Maden kazası, Çal, Denizli (Mayıs 2021)","Mine accident, Çal, Denizli (May 2021)",2021-05-01T00:00:00+03:00,,month,in_scope,20,Denizli,,,,,,,1,,,
 TR-MINE-2021-0009,"Maden kazası, Yenişehir, Bursa (Mayıs 2021)","Mine accident, Yenişehir, Bursa (May 2021)",2021-05-01T00:00:00+03:00,,month,in_scope,16,Bursa,,,,,,,1,,,
 TR-MINE-2022-0001,Amasra maden kazası,Amasra mine explosion,2022-10-14T00:00:00+03:00,,exact_date,in_scope,74,Bartın,,,41.721848,32.349063,facility_approximate,,43,27,,revised
-TR-MINE-2024-0001,Erzincan maden kazası,Çöpler mine disaster,2024-02-13T00:00:00+03:00,,exact_date,in_scope,24,Erzincan,,,39.439234,38.536482,facility_approximate,,9,,,
+TR-MINE-2024-0001,İliç maden kazası (Çöpler),İliç mine accident (Çöpler),2024-02-13T00:00:00+03:00,,exact_date,in_scope,24,Erzincan,,,39.439234,38.536482,facility_approximate,,9,,,
 TR-MINE-2024-0002,"Maden kazası, Manisa (22 Ekim 2024)","Mine accident, Manisa (22 October 2024)",2024-10-22T00:00:00+03:00,,exact_date,in_scope,45,Manisa,,,,,,,1,,,
 TR-MINE-2024-0003,"Maden kazası, Zonguldak (8 Ağustos 2024)","Mine accident, Zonguldak (8 August 2024)",2024-08-08T00:00:00+03:00,,exact_date,in_scope,67,Zonguldak,,,,,,,1,,,
 TR-MINE-2024-0004,"Maden kazası, Siirt (23 Kasım 2023)","Mine accident, Siirt (23 November 2023)",2023-11-23T00:00:00+03:00,,exact_date,in_scope,56,Siirt,,,,,,,3,,,
 TR-MINE-2024-0005,"Maden kazası, Zonguldak (4 Haziran 2024)","Mine accident, Zonguldak (4 June 2024)",2024-06-04T00:00:00+03:00,,exact_date,in_scope,67,Zonguldak,,,,,,,1,,,
 TR-MINE-2024-0006,"Maden kazası, Bolu (19 Eylül 2024)","Mine accident, Bolu (19 September 2024)",2024-09-19T00:00:00+03:00,,exact_date,in_scope,14,Bolu,,,,,,,1,,,
 TR-MINE-2025-0001,Zara maden kazası,Zara mine explosion,2025-05-26T00:00:00+03:00,,exact_date,in_scope,58,Sivas,,,39.69449,38.00883,facility_approximate,,1,2,,
-TR-MINE-2026-0001,Soma maden kazası (İmbat Madencilik),Soma mining accident (İmbat Madencilik),2026-10-01T00:00:00+03:00,,exact_date,in_scope,45,Manisa,,,,,,,5,2,,initial
+TR-MINE-2026-0001,Soma maden kazası (İmbat Madencilik),Soma mine accident (İmbat Madencilik),2026-10-01T00:00:00+03:00,,exact_date,in_scope,45,Manisa,,,,,,,5,2,,initial

@@ -1,6 +1,6 @@
 {
   "db_schema_version": "006",
-  "export_timestamp": "2026-11-17T12:41:13Z",
+  "export_timestamp": "2026-12-03T12:43:04Z",
   "file_sha256": {
     "datapackage.json": "a812655c86ffdf5e2fd5db2de22792044543e044ac92898ce5fb23bab791bb1f",
     "environmental_classifications.csv": "4d22793bc250f0570d3e9b7bc78de049009acd8608ccdb51ee8f99563f156cfc",
@@ -9,15 +9,15 @@
     "environmental_sources.csv": "7ce3371d57692d19cb47852c212aa3e3ffceca432c785514f9b276bdae4da935",
     "facilities.csv": "5bfad34525a224f0abcffdc9da3d5cce0215eba0219cf00e00a739cb9d93829a",
     "facility_organization_roles.csv": "5fa6a78492cad2488c3f0c83eabdc336f0af79171737aa71d2b972c74ef65d49",
-    "incident_classifications.csv": "9aeb8d508f540b22a9f8ca2f5bdd6143abf1f0251302fdd51a84f11fcdd18610",
+    "incident_classifications.csv": "3b65eca2b2e0472e1df6df31d8bfb8e7d71baa60479650ca91d15d0653b1abbd",
     "incident_organization_roles.csv": "a5d29681f51418ddd5e1749256389ec7745aaa3711a48059fdd97e99b5f775e9",
-    "incidents.csv": "8b34d76a0c3698d12a8dd194a7fd0bf66d7fb71146676c9b0d765021ba478e6c",
-    "incidents.json": "514ffdeb77121d5564131761e80e2f3801ed0210f0f57efc3ed557ed449ebf17",
+    "incidents.csv": "4eb4252c0d158bcf0971620314da0b7ddc987361af6f94d011356eb5d8fc0e7b",
+    "incidents.json": "3401ca40f2ada483ff1ab216c6b24338cd5f2070e7b1749a7718b9e551e3e049",
     "merged_id_redirects.csv": "02e62e86f4f8e1a23dea9ee354def04c0d827bccd8f490ed9421821873157215",
-    "sources.csv": "4f928c236663eb91ee48bf5d574617ba0c777a4485eb2d61dfa0cc2b6aa96167",
-    "validation_report.json": "58ba3634531f08ab73787a53c9dce7c94d6099fbc58ff7c58a611a9580995e7f"
+    "sources.csv": "39737979448371b9b8d1774ef4dcaa82f891269e00cd7e805f2f600818b09a1d",
+    "validation_report.json": "fc1a3acc5d00ee9b3106c7ce10f962ff30049addb94bcf027102a6a978d16130"
   },
-  "git_commit": "a3edbedb0ec51be9d7961e53eadba6f22c46ee48",
+  "git_commit": "37181026eb95018038203d780670bc2248cb8475",
   "quality_findings": {
     "critical": 0,
     "warning": 22
@@ -31,7 +31,7 @@
     "incident_organization_roles": 29,
     "incidents": 70,
     "merged_id_redirects": 4,
-    "sources": 338
+    "sources": 339
   },
   "schema_validation": {
     "total_errors": 0,
@@ -45,7 +45,7 @@
     "date_precisions.csv": "1.0",
     "environmental_effect_types.csv": "1.0",
     "environmental_mechanisms.csv": "1.0",
-    "event_mechanisms.csv": "1.0",
+    "event_mechanisms.csv": "1.1",
     "facility_types.csv": "1.1",
     "hazards.csv": "1.0",
     "modes_of_harm.csv": "1.0",

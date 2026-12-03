@@ -4030,6 +4030,17 @@ window.MINING_DATA = {
     "TR-MINE-2026-0001": [
       {
         "document_type": "news_article",
+        "field_name": "canonical_title_en",
+        "organization": "Evrensel",
+        "publication_date": "2026-10-01",
+        "retrieved_at": "2026-10-14T10:42:00Z",
+        "short_evidence_excerpt": "Manisa'nın Soma ilçesinde 1 Ekim'de İmbat Madencilik'e ait maden ocağında öğlen saatlerinde göçük meydana gelmiş",
+        "source_tier": "3",
+        "title": "Manisa Soma'da maden ocağında göçük: Yaşamını yitiren işçi sayısı 5'e yükseldi",
+        "url": "https://www.evrensel.net/haber/6002971/manisa-soma-da-maden-ocaginda-gocuk-yasamini-yitiren-isci-sayisi-5-e-yukseldi"
+      },
+      {
+        "document_type": "news_article",
         "field_name": "date_precision",
         "organization": "Euronews Türkçe",
         "publication_date": "2026-10-06",
@@ -4139,7 +4150,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4194,7 +4205,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       },
       {
@@ -4352,7 +4363,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       },
       {
@@ -4375,7 +4386,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4400,7 +4411,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4466,7 +4477,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4491,7 +4502,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4516,7 +4527,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4534,7 +4545,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4543,7 +4554,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4552,7 +4563,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4568,7 +4579,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4586,7 +4597,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4638,7 +4649,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4647,7 +4658,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4663,7 +4674,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4704,7 +4715,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4713,7 +4724,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4722,7 +4733,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4731,7 +4742,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
@@ -4740,7 +4751,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ]
@@ -4971,7 +4982,7 @@ window.MINING_DATA = {
         }
       ],
       "status": "pending_human_review",
-      "text_en": "The 20 m³ operator estimate and 210 m³ estimate attributed to an expert report are competing claims relayed by a press article. The underlying report has not been verified here. Proximity to the Euphrates is not evidence of river contamination; the saved date excerpt does not establish the event date.",
+      "text_en": "The operator’s estimate of 20 m³ and the 210 m³ attributed to an expert report are competing claims, both relayed by a press article. The underlying report has not been verified here. Proximity to the Euphrates is not evidence of river contamination, and the saved date excerpt does not establish the date of the event.",
       "text_tr": "İşletmecinin 20 m³ tahmini ve bilirkişi raporuna atfedilen 210 m³ tahmini, basın haberinin aktardığı farklı iddialardır. Asıl rapor burada doğrulanmamıştır. Fırat’a yakınlık nehir kirlenmesinin kanıtı değildir; kayıtlı tarih alıntısı da olay tarihini belirlememektedir."
     },
     {
@@ -4986,8 +4997,8 @@ window.MINING_DATA = {
         }
       ],
       "status": "pending_human_review",
-      "text_en": "Environmental assertions in this snapshot cite Wikipedia. A reported official action is not a directly inspected official document. The saved date excerpt describes the site, not the date. Water and soil measurements and impact extent are not established by this record.",
-      "text_tr": "Bu veri kesitindeki çevresel ifadeler Vikipedi’ye atıf yapıyor. Aktarılan resmî işlem, doğrudan incelenmiş resmî belge anlamına gelmez. Kayıtlı tarih alıntısı tarihi değil sahayı anlatıyor. Bu kayıt su ve toprak ölçümlerini ve etkinin yayılımını ortaya koymuyor."
+      "text_en": "The environmental statements on this record cite Wikipedia. The official action it reports has not been checked against the official document itself. The saved date excerpt describes the site, not the date. Water and soil measurements and the extent of the harm are not established by this record.",
+      "text_tr": "Bu kayıttaki çevresel ifadeler Vikipedi’ye dayanıyor. Aktarılan resmî işlem, resmî belgenin kendisiyle karşılaştırılarak doğrulanmadı. Kayıtlı tarih alıntısı tarihi değil sahayı anlatıyor. Bu kayıt su ve toprak ölçümlerini ve zararın yayılımını ortaya koymuyor."
     },
     {
       "checked_at": "2026-11-17",
@@ -5005,7 +5016,7 @@ window.MINING_DATA = {
         }
       ],
       "status": "pending_human_review",
-      "text_en": "Sources give two tolls. A local report on the 30th anniversary gives 38, with 45 miners trapped and 7 rescued injured; the list article also gives 38. The Chamber of Mining Engineers' journal (2015) gives 37 in a table that cites no source for the row. The register keeps 38 and marks it disputed until a record from the time is read.",
+      "text_en": "Sources give two tolls. A local report on the 30th anniversary gives 38, with 45 miners trapped and 7 rescued injured; the list article also gives 38. The Chamber of Mining Engineers’ journal (2015) gives 37 in a table that cites no source for the row. The register keeps 38 and marks it disputed until a record from the time is read.",
       "text_tr": "Kaynaklar iki farklı sayı veriyor. 30. yıl dönümündeki yerel haber 38 diyor; göçük altında kalan 45 madenciden 7’si yaralı kurtarılmış. Liste maddesi de 38 diyor. Maden Mühendisleri Odası dergisi (2015) ise satır için kaynak göstermeyen bir tabloda 37 veriyor. Kayıt, dönemin bir belgesi okunana kadar 38’i koruyor ve sayıyı ihtilaflı olarak işaretliyor."
     },
     {
@@ -5020,11 +5031,11 @@ window.MINING_DATA = {
         }
       ],
       "status": "pending_human_review",
-      "text_en": "Reports of this accident give 7, 8 and 9 deaths. The register publishes 7, from the list article and the news report it cites; the Chamber of Mining Engineers' journal (2015) gives 8. The toll is marked disputed until a record from the time is read.",
+      "text_en": "Reports of this accident give 7, 8 and 9 deaths. The register publishes 7, from the list article and the news report it cites; the Chamber of Mining Engineers’ journal (2015) gives 8. The toll is marked disputed until a record from the time is read.",
       "text_tr": "Bu kazaya ilişkin haberler 7, 8 ve 9 can kaybından söz ediyor. Kayıt, liste maddesine ve onun dayandığı habere göre 7 yayımlıyor; Maden Mühendisleri Odası dergisi (2015) 8 veriyor. Dönemin bir belgesi okunana kadar sayı ihtilaflı olarak işaretli."
     }
   ],
-  "export_timestamp": "2026-11-17T12:41:13Z",
+  "export_timestamp": "2026-12-03T12:43:04Z",
   "hazard_matrix": {
     "bands": [
       {
@@ -5112,7 +5123,7 @@ window.MINING_DATA = {
         "deaths": 356,
         "first_year": 1987,
         "label_en": "roof or ground collapse",
-        "label_tr": "tavan/göçük",
+        "label_tr": "tavan çökmesi/göçük",
         "latest_year": 2026,
         "records": 21,
         "share_of_deaths": 31.6,
@@ -6146,8 +6157,8 @@ window.MINING_DATA = {
       "settlement": null
     },
     {
-      "canonical_title_en": "2010 Zonguldak mine disaster",
-      "canonical_title_tr": "Karadon Maden Kazası",
+      "canonical_title_en": "Karadon mine accident",
+      "canonical_title_tr": "Karadon maden kazası",
       "casualty_status": null,
       "coordinate_precision": "facility_approximate",
       "date_precision": "exact_date",
@@ -6167,7 +6178,7 @@ window.MINING_DATA = {
       "settlement": null
     },
     {
-      "canonical_title_en": "Küçükdoğanca mining accident",
+      "canonical_title_en": "Küçükdoğanca mine accident",
       "canonical_title_tr": "Küçükdoğanca maden kazası",
       "casualty_status": null,
       "coordinate_precision": null,
@@ -6209,7 +6220,7 @@ window.MINING_DATA = {
       "settlement": null
     },
     {
-      "canonical_title_en": "Odaköy mining accident",
+      "canonical_title_en": "Odaköy mine accident",
       "canonical_title_tr": "Odaköy maden kazası",
       "casualty_status": "revised",
       "coordinate_precision": null,
@@ -7133,8 +7144,8 @@ window.MINING_DATA = {
       "settlement": null
     },
     {
-      "canonical_title_en": "Çöpler mine disaster",
-      "canonical_title_tr": "Erzincan maden kazası",
+      "canonical_title_en": "İliç mine accident (Çöpler)",
+      "canonical_title_tr": "İliç maden kazası (Çöpler)",
       "casualty_status": null,
       "coordinate_precision": "facility_approximate",
       "date_precision": "exact_date",
@@ -7280,7 +7291,7 @@ window.MINING_DATA = {
       "settlement": null
     },
     {
-      "canonical_title_en": "Soma mining accident (İmbat Madencilik)",
+      "canonical_title_en": "Soma mine accident (İmbat Madencilik)",
       "canonical_title_tr": "Soma maden kazası (İmbat Madencilik)",
       "casualty_status": "initial",
       "coordinate_precision": null,
@@ -8279,9 +8290,9 @@ window.MINING_DATA = {
   "pipeline": {
     "claims_awaiting_review": 5,
     "claims_total": 646,
-    "decisions_delegated": 131,
+    "decisions_delegated": 138,
     "decisions_restored": 271,
-    "decisions_total": 404,
+    "decisions_total": 411,
     "published_incidents": 70,
     "records_in_review": 0,
     "source_documents": 129,
@@ -8291,7 +8302,7 @@ window.MINING_DATA = {
     {
       "date": "1992-03-03",
       "kind": "disaster",
-      "label_en": "Kozlu disaster (263 deaths)",
+      "label_en": "Kozlu firedamp disaster (263 deaths)",
       "label_tr": "Kozlu grizu faciası (263 can kaybı)",
       "notes": "Register record TR-MINE-1992-0001; historical incident marker.",
       "source_url": "https://tr.wikipedia.org/wiki/1992_Kozlu_grizu_facias%C4%B1"
@@ -8299,7 +8310,7 @@ window.MINING_DATA = {
     {
       "date": "2010-05-17",
       "kind": "disaster",
-      "label_en": "Karadon disaster (30 deaths)",
+      "label_en": "Karadon mine accident (30 deaths)",
       "label_tr": "Karadon maden kazası (30 can kaybı)",
       "notes": "Register record TR-MINE-2010-0001.",
       "source_url": "https://tr.wikipedia.org/wiki/Karadon_maden_kazas%C4%B1"
@@ -8307,7 +8318,7 @@ window.MINING_DATA = {
     {
       "date": "2014-05-13",
       "kind": "disaster",
-      "label_en": "Soma disaster (301 deaths)",
+      "label_en": "Soma mine disaster (301 deaths)",
       "label_tr": "Soma Faciası (301 can kaybı)",
       "notes": "Register record TR-MINE-2014-0001; historical incident marker.",
       "source_url": "https://tr.wikipedia.org/wiki/Soma_Facias%C4%B1"
@@ -8315,8 +8326,8 @@ window.MINING_DATA = {
     {
       "date": "2014-09-11",
       "kind": "law",
-      "label_en": "Law No. 6552 (post-Soma amendments incl. mining work conditions)",
-      "label_tr": "6552 sayılı Kanun (maden çalışma koşulları değişiklikleri)",
+      "label_en": "Law No. 6552 (amendments after Soma, including working conditions in mines)",
+      "label_tr": "6552 sayılı Kanun (madenlerde çalışma koşullarına ilişkin değişiklikler)",
       "notes": "Official Gazette publication marker. Link checked 2026-10-29 and returns HTTP 200. Chronology only; no causal claim.",
       "source_url": "https://www.resmigazete.gov.tr/eskiler/2014/09/20140911M1-1.htm"
     },
@@ -8324,7 +8335,7 @@ window.MINING_DATA = {
       "date": "2015-03-23",
       "kind": "treaty",
       "label_en": "Ratification of ILO Convention C176 (Safety and Health in Mines)",
-      "label_tr": "ILO 176 No'lu Sözleşme'nin onaylanması",
+      "label_tr": "ILO’nun Madenlerde Güvenlik ve Sağlık hakkındaki 176 sayılı Sözleşmesi’nin onaylanması",
       "notes": "Ratification 23 March 2015 confirmed against ILO NORMLEX on 29 October 2026. Entry into force 23 March 2016 is recorded by UN Treaty Collection. Chronology only; no claim of policy effect.",
       "source_url": "https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A11200%3A0%3A%3ANO%3A%3AP11200_INSTRUMENT_SORT%2CP11200_COUNTRY_ID%3A2%2C102893"
     },
@@ -32384,11 +32395,11 @@ window.MINING_DATA = {
       },
       "roof_or_ground_collapse": {
         "en": "roof or ground collapse",
-        "tr": "tavan/göçük"
+        "tr": "tavan çökmesi/göçük"
       },
       "tailings_dam_failure": {
         "en": "tailings dam failure",
-        "tr": "atık barajı yıkılması"
+        "tr": "atık barajı çökmesi"
       },
       "unknown": {
         "en": "unknown",

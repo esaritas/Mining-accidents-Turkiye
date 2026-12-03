@@ -70,7 +70,7 @@
   // ---- static labels + language plumbing -----------------------------------
   function applyStatic() {
     document.documentElement.lang = LANG;
-    document.title = t("title");
+    document.title = t("doc_title");
     document.querySelectorAll("[data-i18n]").forEach(el => {
       el.innerHTML = t(el.dataset.i18n);
     });
@@ -546,9 +546,21 @@
   // appears: the map tip, the records table and the record detail. The
   // assertion status rides along, so an attribution a source only alleges is
   // never shown as a settled one.
+  // Country names follow the page language. The data holds an ISO code where
+  // the source gave one and an English label otherwise, sometimes "Turkey",
+  // which the page writes as Türkiye in both languages.
+  const COUNTRY_CODES = { Turkey: "TR", "Türkiye": "TR", China: "CN", Canada: "CA",
+    "United States": "US" };
+  const countryText = o => {
+    const names = t("countries") || {};
+    if (o.country_code && names[o.country_code]) return names[o.country_code];
+    return String(o.country_label || "").split(/,\s*/).filter(Boolean)
+      .map(n => names[COUNTRY_CODES[n]] || n).join(", ");
+  };
+
   function orgLine(o) {
     return `${html(roleLabel(o.role))}: <span lang="tr">${html(o.name)}</span>` +
-      (o.country_label ? ` (${html(o.country_label)})` : "") +
+      (countryText(o) ? ` (${html(countryText(o))})` : "") +
       (o.assertion_status && o.assertion_status !== "reported"
         ? ` <span class="t-meta">[${html(statusLabelOf(o.assertion_status))}]</span>` : "");
   }
@@ -556,7 +568,7 @@
   function siteTip(s) {
     const orgLines = (s.organizations || []).map(o =>
       `${html(roleLabel(o.role))}: ${html(o.name)}` +
-      (o.country_label ? ` (${html(o.country_label)})` : "") +
+      (countryText(o) ? ` (${html(countryText(o))})` : "") +
       ` <span class="t-meta">[${html(statusLabelOf(o.assertion_status))}]</span>`);
     return `<div class="t-title" lang="tr">${html(s.name)}</div>` +
       `<div>${html(typeLabel(s))}` +
@@ -1182,7 +1194,7 @@
     if(year===null) { host.innerHTML=`<p>${t("timeline_year_prompt")}</p>`; return; }
     const list=incidents.filter(i=>yearOf(i)===year);
     const events=(D.policy_events || []).filter(e=>e.kind!=="disaster" && +e.date.slice(0,4)===year);
-    host.innerHTML=`<h3>${year} · ${list.length} ${t("tt_records")}</h3><ul>`+
+    host.innerHTML=`<h3>${year} · ${tf("sum_records",{n:list.length})}</h3><ul>`+
       list.map(i=>`<li>${html(fmtDate(i))} · <button type="button" data-year-record="${html(i.public_incident_id)}">${html(displayTitle(i))}</button> · ${fmt.format(i.fatalities_current)} ${t("timeline_recorded")} ${casualtyPill(i)}</li>`).join("")+
       events.map(e=>`<li>${t("timeline_policy")}: ${sourceLink(e.source_url,eventTitle(e))}</li>`).join("")+
       `</ul>${!list.length ? `<p>${t("tt_none")}</p>` : ""}<p>${t("timeline_year_help")}</p>`+
@@ -1271,7 +1283,7 @@
       else parts.push(`<text class="ticklabel" x="${xx}" y="${base-4}" text-anchor="middle">·</text>`);
       const edge=k===0 || k===years.length-1;
       if(edge || (year%5===0 && k>=3 && k<=years.length-4)) parts.push(`<text class="ticklabel" x="${xx}" y="${base+22}" text-anchor="middle">${year}</text>`);
-      const label=`${year}: ${rec ? rec.deaths+" "+t("timeline_recorded")+", "+rec.incidents+" "+t("tt_records") : t("tt_none")}`;
+      const label=`${year}: ${rec ? rec.deaths+" "+t("timeline_recorded")+", "+tf("sum_records",{n:rec.incidents}) : t("tt_none")}`;
       parts.push(`<rect class="year-hit${timelineState.year===year ? " is-active" : ""}" data-year="${year}" x="${xx-step/2}" y="${top}" width="${step}" height="${ph+26}" fill="transparent" tabindex="0" role="button" aria-pressed="${timelineState.year===year}" aria-label="${html(label)}"><title>${html(label)}</title></rect>`);
     });
     for(const {e,xx,policy,row,label,short,anchor,labelX} of layout.placed) {
@@ -1519,7 +1531,7 @@
     comm: s => commodityText(s) || "",
     prov: s => (s.province_code ? provinceName(s.province_code) : ""),
     op: s => (s.organizations || []).map(o => o.name).join(", "),
-    country: s => (s.organizations || []).map(o => o.country_label).filter(Boolean).join(", "),
+    country: s => (s.organizations || []).map(countryText).filter(Boolean).join(", "),
   };
   function sortRows(rows, sorters, st) {
     const f = sorters[st.key];
@@ -1565,7 +1577,7 @@
       const orgNames = orgs.map(o =>
         `<span lang="tr">${html(o.name)}</span> <span class="pill">${html(roleLabel(o.role))} · ${html(statusLabelOf(o.assertion_status))}</span>`).join("<br>") ||
         `<span class="pill">${t("pill_not_stated_src")}</span>`;
-      const countries = [...new Set(orgs.map(o => o.country_label).filter(Boolean))].map(html).join(", ") ||
+      const countries = [...new Set(orgs.map(countryText).filter(Boolean))].map(html).join(", ") ||
         `<span class="pill">${t("pill_not_stated")}</span>`;
       return `<tr>
         <td data-label="${t("sh_site")}" lang="tr"><strong>${html(s.name)}</strong></td>
@@ -1584,7 +1596,7 @@
     const orgs = orgsOf(id);
     if (!orgs.length) return `<span class="pill">${t("pill_not_stated_src")}</span>`;
     return orgs.map(o => {
-      const country = o.country_label ? ` · ${html(o.country_label)}` : "";
+      const country = countryText(o) ? ` · ${html(countryText(o))}` : "";
       return `<span lang="tr">${html(o.name)}</span> ` +
         `<span class="pill">${html(roleLabel(o.role))}${country} · ${html(statusLabelOf(o.assertion_status))}</span>`;
     }).join("<br>");
@@ -1734,7 +1746,11 @@
   // assertion status of each classification, per the evidence-flow rule.
   const fieldLabel = field => ({incident_start_datetime:t("rh_date"),province_code:t("rh_prov"),
     fatalities_current:t("rh_people"), latitude:t("d_location"),longitude:t("d_location"),
-    injuries_current:t("d_injured"),event_mechanism:t("rh_mech")})[field] || field || t("field_unknown");
+    injuries_current:t("d_injured"),event_mechanism:t("rh_mech"),
+    canonical_title_tr:t("fl_title_tr"),canonical_title_en:t("fl_title_en"),
+    date_precision:t("fl_date_precision"),casualty_status:t("fl_casualty_status"),
+    coordinate_precision:t("view_locations"),missing_current:t("fl_missing")})[field]
+    || field || t("field_unknown");
   let detailOpener = null;
   function openDetail(id) {
     const i = incidents.find(x => x.public_incident_id === id);
@@ -1849,6 +1865,12 @@
       delegated: fmt.format(D.pipeline.decisions_delegated || 0) });
   }
 
+  // "2026-10" as "October 2026" / "Ekim 2026".
+  const monthYear = period => {
+    const [y, m] = String(period || "").split("-").map(Number);
+    return y && m ? `${t("months")[m - 1]} ${y}` : String(period || "");
+  };
+
   // ---- Footer ----------------------------------------------------------------------
   function renderFooter() {
     const f = freshness();
@@ -1857,7 +1879,7 @@
     if (f.isig && f.isig.isig_mining_deaths != null) {
       stamp += " " + tf("foot3_isig", {
         isig: fmt.format(f.isig.isig_mining_deaths),
-        period: f.isig.period,
+        period: monthYear(f.isig.period),
         reg: fmt.format(f.isig.register_deaths_published || 0),
       });
     }

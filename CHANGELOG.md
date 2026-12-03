@@ -6,6 +6,23 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Proofreading, Turkish and English (2026-12-03)
+
+- **Page text proofread in both languages** (`dashboard/strings.js`). Turkish:
+  one name for each button and section, "dâhil", "sütun", "il düzeyinde", a
+  wrong suffix after a percentage, "ihtilaflı" for a disputed toll, typographic
+  apostrophes. English: one spelling convention, singular and plural forms
+  that agree with the number, plainer wording in several notes.
+- **No raw field names or English words on the Turkish page.** The record panel
+  names every field in the page language; country names follow the language;
+  the footer gives the month in words; the browser tab title is translated.
+- **Seven record titles aligned** across the two languages and with the rest of
+  the register, each through a recorded `manual_override` decision
+  (`scripts/proofread_titles_2026_12_03.py`). No fact about any event changed.
+- **Labels:** Turkish labels in the mechanism vocabulary corrected (version 1.1),
+  milestone labels in `policy_events.csv` made consistent, two notice texts
+  reworded, and a short column label added for "falling object".
+
 ### Sources, page files, corrections module (2026-11-17)
 
 - **Nine more tolls cite the Chamber of Mining Engineers** through its journal

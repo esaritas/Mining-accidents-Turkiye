@@ -75,7 +75,7 @@ test('timeline keeps uncertain tolls visible and switches language with its sele
   page.document.querySelector('[data-year="2099"]').dispatchEvent(new page.window.MouseEvent('click', { bubbles: true }));
   page.document.querySelector('[data-lang="tr"]').click();
   assert.match(page.document.getElementById('year-detail').textContent, /2099/);
-  assert.match(page.document.getElementById('timeline-events').textContent, /tartışmalı/i);
+  assert.match(page.document.getElementById('timeline-events').textContent, /ihtilaflı/i);
   assert.equal(page.document.querySelector('#sector-chart').closest('details').open, false);
 });
 function fixture() {
