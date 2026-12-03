@@ -31,7 +31,7 @@
     },
     "incident_classifications": {
       "rows": 83,
-      "sha256": "d358cc18b8e014ac6da1438865852602d820b71441865e987466908052f0806a"
+      "sha256": "514ee8d2769ba062d558cae9681b4f95fc2acc3a69ca68d3030724ab4a96d160"
     },
     "incident_merge_log": {
       "rows": 4,
@@ -54,8 +54,8 @@
       "sha256": "31eb60b30ff5bda04ccd72ad4738d4f2709762f3a6f93fc09e35790a176f6fc9"
     },
     "review_log": {
-      "rows": 746,
-      "sha256": "1dae24ebb4a6572d2513a825ff4d0b508f09cefeec6c476e787c0b80e6bf489c"
+      "rows": 747,
+      "sha256": "548da1642ad8f6ff6550eb61719c42fd99d1e9d998dbd78a9019a34719d8e64e"
     },
     "source_documents": {
       "rows": 129,

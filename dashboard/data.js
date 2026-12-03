@@ -4420,7 +4420,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       }
     ],
@@ -4536,7 +4536,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "loss_of_vehicle_control",
         "label_en": "loss of vehicle control",
-        "label_tr": "araç kontrol kaybı",
+        "label_tr": "aracın kontrolden çıkması",
         "system": "project_event_mechanism"
       }
     ],
@@ -4572,7 +4572,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       },
       {
@@ -4606,7 +4606,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       }
     ],
@@ -4631,7 +4631,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       }
     ],
@@ -4683,7 +4683,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "loss_of_vehicle_control",
         "label_en": "loss of vehicle control",
-        "label_tr": "araç kontrol kaybı",
+        "label_tr": "aracın kontrolden çıkması",
         "system": "project_event_mechanism"
       }
     ],
@@ -4708,7 +4708,7 @@ window.MINING_DATA = {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       },
       {
@@ -4962,13 +4962,13 @@ window.MINING_DATA = {
       "public_incident_id": "TR-MINE-1983-0002",
       "sources": [
         {
-          "label": "TTK · chronology, 1983",
+          "label": "TTK · Tarihçe, 1983",
           "url": "https://www.taskomuru.gov.tr/ttk/tarihce/"
         }
       ],
       "status": "pending_human_review",
       "text_en": "The register dates this accident 10 April 1983, from the list article. TTK’s own chronology dates it 11 April and gives the same toll of 10, which is now the cited source for the toll. The two differ by one day and no record from the time has been read, so the date stays as published until one is.",
-      "text_tr": "Kayıt bu kazayı liste maddesine dayanarak 10 Nisan 1983 olarak tarihliyor. TTK’nın kendi tarihçesi 11 Nisan tarihini ve aynı can kaybını (10) veriyor; can kaybının kaynağı artık TTK tarihçesidir. İki tarih arasında bir gün fark var ve dönemin bir kaydı okunmadı; okunana kadar tarih yayımlandığı gibi kalıyor."
+      "text_tr": "Veritabanı, liste maddesine dayanarak bu kazanın tarihini 10 Nisan 1983 olarak veriyor. TTK’nın kendi tarihçesi 11 Nisan tarihini ve aynı can kaybını (10) veriyor; can kaybı artık TTK tarihçesine dayanıyor. İki tarih arasında bir gün fark var; o döneme ait bir belge incelenene kadar tarih yayımlandığı gibi kalıyor."
     },
     {
       "checked_at": "2026-10-29",
@@ -4983,7 +4983,7 @@ window.MINING_DATA = {
       ],
       "status": "pending_human_review",
       "text_en": "The operator’s estimate of 20 m³ and the 210 m³ attributed to an expert report are competing claims, both relayed by a press article. The underlying report has not been verified here. Proximity to the Euphrates is not evidence of river contamination, and the saved date excerpt does not establish the date of the event.",
-      "text_tr": "İşletmecinin 20 m³ tahmini ve bilirkişi raporuna atfedilen 210 m³ tahmini, basın haberinin aktardığı farklı iddialardır. Asıl rapor burada doğrulanmamıştır. Fırat’a yakınlık nehir kirlenmesinin kanıtı değildir; kayıtlı tarih alıntısı da olay tarihini belirlememektedir."
+      "text_tr": "İşletmecinin 20 m³ tahmini ile bilirkişi raporuna atfedilen 210 m³ tahmini, bir basın haberinin aktardığı ve birbiriyle çelişen iddialardır. Asıl rapor burada doğrulanmadı. Sahanın Fırat’a yakın olması nehrin kirlendiğinin kanıtı değildir; kayıtlı tarih alıntısı da olayın tarihini belirlemiyor."
     },
     {
       "checked_at": "2026-10-29",
@@ -4998,7 +4998,7 @@ window.MINING_DATA = {
       ],
       "status": "pending_human_review",
       "text_en": "The environmental statements on this record cite Wikipedia. The official action it reports has not been checked against the official document itself. The saved date excerpt describes the site, not the date. Water and soil measurements and the extent of the harm are not established by this record.",
-      "text_tr": "Bu kayıttaki çevresel ifadeler Vikipedi’ye dayanıyor. Aktarılan resmî işlem, resmî belgenin kendisiyle karşılaştırılarak doğrulanmadı. Kayıtlı tarih alıntısı tarihi değil sahayı anlatıyor. Bu kayıt su ve toprak ölçümlerini ve zararın yayılımını ortaya koymuyor."
+      "text_tr": "Bu kayıttaki çevresel bilgiler Vikipedi’ye dayanıyor. Aktarılan resmî işlem, resmî belgenin kendisiyle karşılaştırılmadı. Kayıtlı tarih alıntısı olayın tarihini değil sahayı anlatıyor. Bu kayıtta su ve toprak ölçümleri ya da zararın boyutu hakkında bilgi yok."
     },
     {
       "checked_at": "2026-11-17",
@@ -5017,7 +5017,7 @@ window.MINING_DATA = {
       ],
       "status": "pending_human_review",
       "text_en": "Sources give two tolls. A local report on the 30th anniversary gives 38, with 45 miners trapped and 7 rescued injured; the list article also gives 38. The Chamber of Mining Engineers’ journal (2015) gives 37 in a table that cites no source for the row. The register keeps 38 and marks it disputed until a record from the time is read.",
-      "text_tr": "Kaynaklar iki farklı sayı veriyor. 30. yıl dönümündeki yerel haber 38 diyor; göçük altında kalan 45 madenciden 7’si yaralı kurtarılmış. Liste maddesi de 38 diyor. Maden Mühendisleri Odası dergisi (2015) ise satır için kaynak göstermeyen bir tabloda 37 veriyor. Kayıt, dönemin bir belgesi okunana kadar 38’i koruyor ve sayıyı ihtilaflı olarak işaretliyor."
+      "text_tr": "Kaynaklar iki farklı sayı veriyor. Kazanın 30. yıl dönümünde yayımlanan yerel haber 38 diyor ve göçük altında kalan 45 madenciden 7’sinin yaralı kurtarıldığını yazıyor; liste maddesi de 38 diyor. Maden Mühendisleri Odası dergisi (2015) ise bu satır için kaynak göstermeyen bir tabloda 37 veriyor. Veritabanı, o döneme ait bir belge incelenene kadar 38’i koruyor ve sayıyı ihtilaflı olarak işaretliyor."
     },
     {
       "checked_at": "2026-11-17",
@@ -5032,10 +5032,10 @@ window.MINING_DATA = {
       ],
       "status": "pending_human_review",
       "text_en": "Reports of this accident give 7, 8 and 9 deaths. The register publishes 7, from the list article and the news report it cites; the Chamber of Mining Engineers’ journal (2015) gives 8. The toll is marked disputed until a record from the time is read.",
-      "text_tr": "Bu kazaya ilişkin haberler 7, 8 ve 9 can kaybından söz ediyor. Kayıt, liste maddesine ve onun dayandığı habere göre 7 yayımlıyor; Maden Mühendisleri Odası dergisi (2015) 8 veriyor. Dönemin bir belgesi okunana kadar sayı ihtilaflı olarak işaretli."
+      "text_tr": "Bu kazayla ilgili haberler 7, 8 ve 9 can kaybından söz ediyor. Veritabanı, liste maddesine ve onun dayandığı habere göre 7’yi yayımlıyor; Maden Mühendisleri Odası dergisi (2015) 8 veriyor. O döneme ait bir belge incelenene kadar sayı ihtilaflı olarak işaretli."
     }
   ],
-  "export_timestamp": "2026-12-03T12:43:04Z",
+  "export_timestamp": "2026-12-03T13:55:50Z",
   "hazard_matrix": {
     "bands": [
       {
@@ -5140,7 +5140,7 @@ window.MINING_DATA = {
         "deaths": 46,
         "first_year": 2011,
         "label_en": "landslide or slope failure",
-        "label_tr": "heyelan/şev duraysızlığı",
+        "label_tr": "heyelan/şev kayması",
         "latest_year": 2024,
         "records": 5,
         "share_of_deaths": 4.1,
@@ -5174,7 +5174,7 @@ window.MINING_DATA = {
         "deaths": 2,
         "first_year": 2014,
         "label_en": "loss of vehicle control",
-        "label_tr": "araç kontrol kaybı",
+        "label_tr": "aracın kontrolden çıkması",
         "latest_year": 2021,
         "records": 2,
         "share_of_deaths": 0.2,
@@ -32343,7 +32343,7 @@ window.MINING_DATA = {
     "event_mechanisms": {
       "blasting_event": {
         "en": "blasting event",
-        "tr": "patlatma olayı"
+        "tr": "patlatma kazası"
       },
       "chemical_release": {
         "en": "chemical release",
@@ -32355,7 +32355,7 @@ window.MINING_DATA = {
       },
       "electrical_event": {
         "en": "electrical event",
-        "tr": "elektrik olayı"
+        "tr": "elektrik kazası"
       },
       "fall_from_height": {
         "en": "fall from height",
@@ -32379,11 +32379,11 @@ window.MINING_DATA = {
       },
       "landslide_or_slope_failure": {
         "en": "landslide or slope failure",
-        "tr": "heyelan/şev duraysızlığı"
+        "tr": "heyelan/şev kayması"
       },
       "loss_of_vehicle_control": {
         "en": "loss of vehicle control",
-        "tr": "araç kontrol kaybı"
+        "tr": "aracın kontrolden çıkması"
       },
       "machinery_entanglement": {
         "en": "machinery entanglement",

@@ -6,6 +6,25 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Natural Turkish and plainer English (2026-12-03, second pass)
+
+- **Turkish rewritten for natural usage, not word for word.** "Register" is now
+  "veritabanı", so "kayıt" only ever means one record. "Snapshot" is "sürüm"
+  (Turkish "kesit veri" means cross-sectional data). "Tek ölümlü kazalar"
+  replaces "tekil ölümler"; "kaynağı belirtilmiş" replaces "kaynaklı", which
+  reads as "caused by". A Wikipedia entry is a "madde", public domain is "kamu
+  malı", a checksum is a "sağlama toplamı", the skip link reads "Ana içeriğe
+  geç". Company roles say "madeni işleten" instead of "ocağı yürüten". Commands
+  use one polite form throughout.
+- **Mechanism vocabulary 1.2:** heyelan/şev kayması, aracın kontrolden çıkması,
+  elektrik kazası, patlatma kazası. Stored classification labels updated and
+  logged; codes unchanged.
+- **The five notice texts** reworded in Turkish; one source label now uses the
+  page's own title ("TTK · Tarihçe, 1983").
+- **English:** formulaic phrasing removed (stacked "not X, not Y" endings, "by
+  design", "carries no standing", slogan-style fragments, a three-part heading),
+  and the personal-data statement now appears once instead of twice.
+
 ### Proofreading, Turkish and English (2026-12-03)
 
 - **Page text proofread in both languages** (`dashboard/strings.js`). Turkish:

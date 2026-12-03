@@ -1,6 +1,6 @@
 file,version,date,change_summary
 hazards.csv,1.0,2026-07-13,Initial vocabulary
-event_mechanisms.csv,1.1,2026-12-03,"Turkish labels proofread: roof_or_ground_collapse reads tavan çökmesi/göçük, tailings_dam_failure reads atık barajı çökmesi as in environmental_mechanisms. Codes and English labels unchanged"
+event_mechanisms.csv,1.2,2026-12-03,"Turkish labels proofread again for natural wording: landslide_or_slope_failure reads heyelan/şev kayması, loss_of_vehicle_control aracın kontrolden çıkması, electrical_event elektrik kazası, blasting_event patlatma kazası. Version 1.1 the same day: roof_or_ground_collapse tavan çökmesi/göçük, tailings_dam_failure atık barajı çökmesi. Codes and English labels unchanged"
 modes_of_harm.csv,1.0,2026-07-13,Initial vocabulary
 contributing_conditions.csv,1.0,2026-07-13,Initial vocabulary
 organization_roles.csv,1.0,2026-07-13,Initial vocabulary
