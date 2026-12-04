@@ -6,6 +6,22 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Accidents by mine and company (2026-12-04, second change)
+
+- **"Mines and companies" replaces "By type of mining" on the map.** In each
+  province every accident record sits in exactly one numbered mark: the mine
+  the sources name (diamond), else the company they name (square), else
+  neither (circle). Colour is still the type of mining. A list beside the map
+  gives each mine with its company and each company with its records, by name.
+- **12 accidents tied to 8 documented mines** (Armutçuk 2, Kozlu 4, Karadon,
+  Amasra 2022, Çöllolar, Çöpler, Sorgun, Eynez for Soma 2014), each through a
+  quote that names the mine and a recorded decision
+  (`scripts/evidence_2026_12_04_mine_links.py`). Where a place holds several
+  mines, no link is made. Rule: open question 50, PROPOSED.
+- **`incidents.facility_id` is now a decided field**, exported as
+  `mine_site_ref` in `incidents.csv` with a foreign key to `facilities.csv`.
+  The record panel has a "Mine" row, and the link's quote is in its evidence.
+
 ### Accidents by type of mining (2026-12-04)
 
 - **"By type of mining" replaces "Location precision" on the map.** Each

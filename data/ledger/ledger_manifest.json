@@ -10,12 +10,12 @@
       "sha256": "eece69f1ee657fcfd04f1120988629616189f23d72104cfa8148c58513246d66"
     },
     "claim_decisions": {
-      "rows": 411,
-      "sha256": "ac2968fd80ca012b5b332925c7d25c4101e16a19dbeabbbe3a544c3c9c611a26"
+      "rows": 423,
+      "sha256": "f944c8b7a41b25bbbb8f1807faf72daa31b842265405855c795e139449d64f4e"
     },
     "claims": {
-      "rows": 691,
-      "sha256": "3abd3f442bf589d35a99fdc51a9e207dd31c24185e31df2677b1a98ff1fb2a1e"
+      "rows": 703,
+      "sha256": "bf6c059280d902aec8576dc7ebc9e93935b1c280c5113b6d7154037fdf53cc67"
     },
     "environmental_effects": {
       "rows": 11,
@@ -43,7 +43,7 @@
     },
     "incidents": {
       "rows": 78,
-      "sha256": "4ac9be7fe06c99f48fbabe192637682744243e4d215f63944aae86c4c640afc6"
+      "sha256": "137342c5e52575a1b85f700fdc8f47ffb8342c4377cf97dd7e83f74c90a2443d"
     },
     "ingestion_runs": {
       "rows": 1,
@@ -54,8 +54,8 @@
       "sha256": "31eb60b30ff5bda04ccd72ad4738d4f2709762f3a6f93fc09e35790a176f6fc9"
     },
     "review_log": {
-      "rows": 837,
-      "sha256": "384a6ae0cfea060eb6ec3dc6bd89a04ead21451814941381692baf2407068626"
+      "rows": 861,
+      "sha256": "fb35990c8ad01e69396472ed9e5c84b8031607b66a9403054a56c5de147ce581"
     },
     "source_documents": {
       "rows": 129,

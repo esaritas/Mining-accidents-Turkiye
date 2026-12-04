@@ -119,6 +119,19 @@
           {
             "name": "casualty_status",
             "type": "string"
+          },
+          {
+            "name": "mine_site_ref",
+            "type": "string"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "mine_site_ref",
+            "reference": {
+              "fields": "facility_ref",
+              "resource": "facilities"
+            }
           }
         ],
         "primaryKey": "public_incident_id"

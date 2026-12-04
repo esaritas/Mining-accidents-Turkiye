@@ -47,6 +47,8 @@ INCIDENT_COLUMNS = [
     "injuries_current",
     "missing_current",
     "casualty_status",
+    # The documented site (facilities.csv) a decision ties the accident to.
+    "mine_site_ref",
 ]
 
 CLASSIFICATION_COLUMNS = [
@@ -270,8 +272,18 @@ def _collect_incident_rows(conn: sqlite3.Connection, ids: list[int]) -> list[dic
         row = conn.execute(
             "SELECT * FROM incidents WHERE incident_id = ?", (incident_id,)
         ).fetchone()
-        record = {col: row[col] for col in INCIDENT_COLUMNS if col != "province_name"}
+        record = {
+            col: row[col]
+            for col in INCIDENT_COLUMNS
+            if col not in ("province_name", "mine_site_ref")
+        }
         record["province_name"] = provinces.get(row["province_code"] or "", "")
+        site = None
+        if row["facility_id"] is not None:
+            site = conn.execute(
+                "SELECT external_ref FROM facilities WHERE facility_id = ?", (row["facility_id"],)
+            ).fetchone()
+        record["mine_site_ref"] = site["external_ref"] if site else None
         rows.append(record)
     return sorted(rows, key=lambda r: r["public_incident_id"])
 
@@ -518,7 +530,15 @@ _FIELD_TYPES: dict[str, dict[str, object]] = {
 
 # Primary keys and cross-resource foreign keys (resource name without .csv).
 _RESOURCE_KEYS: dict[str, dict[str, object]] = {
-    "incidents": {"primaryKey": "public_incident_id"},
+    "incidents": {
+        "primaryKey": "public_incident_id",
+        "foreignKeys": [
+            {
+                "fields": "mine_site_ref",
+                "reference": {"resource": "facilities", "fields": "facility_ref"},
+            }
+        ],
+    },
     "incident_classifications": {
         "foreignKeys": [
             _FK := {

@@ -13,11 +13,13 @@ the number of published records** the filters leave in it, with fixed classes
 1, 2, 3-4, 5-9 and 10+ so a shade means the same thing while filtering; deaths
 are given in the side panel and the tooltips. Documented sites are one
 fixed-size diamond per province on top of the shading, and environmental
-records are triangles. The "By type of mining" view leaves the provinces
-plain and draws, in each province, one numbered mark per type of mine (coal and
-lignite, metal ore, industrial mineral, other, type not stated) in the site
-colours; the number is how many records it holds, and its tooltip lists them.
-The type comes only from what a record's sources say (open question 49). See
+records are triangles. The "Mines and companies" view leaves the provinces
+plain and puts every accident record in exactly one numbered mark of its
+province: the documented mine a decision ties it to (diamond), else the company
+its sources name (square), else "neither named" (circle). Colour is the type of
+mining. The list beside the map gives the same marks by name, never by number
+of deaths. Links come only from what a record's sources say (open questions 49
+and 50). See
 implementation notes G to I in `docs/open_questions.md`.
 
 ```

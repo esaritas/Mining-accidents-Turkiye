@@ -60,7 +60,9 @@ One row per reviewed incident synthesis. Key columns:
 `incident_start_datetime`/`incident_end_datetime` + `date_precision` ·
 `incident_status` (`in_scope|out_of_scope|scope_undetermined`) +
 `scope_rationale` · `province_code`/`district_code` (vocabulary codes) ·
-`facility_id → facilities` · `latitude`/`longitude` (WGS84) +
+`facility_id → facilities` (the documented mine the accident happened at; a
+decided field, changed only through `claim_decisions`, open question 50; exported
+as `mine_site_ref`, the site's `facility_ref`) · `latitude`/`longitude` (WGS84) +
 `coordinate_precision` + `location_uncertainty_m` +
 `location_source_claim_id → claims` · `fatalities_current`/
 `injuries_current`/`missing_current` (copies of the canonical observation,

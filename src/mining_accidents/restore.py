@@ -68,6 +68,8 @@ _FIELD_ORDER = (
     "missing_current",
     "casualty_status",
 )
+#: Replayed after the sites exist: the link names a site by its facility_ref.
+_DEFERRED_FIELDS = frozenset({"facility_id"})
 _INT_COLUMNS = frozenset({"fatalities_current", "injuries_current", "missing_current"})
 _FLOAT_COLUMNS = frozenset({"latitude", "longitude", "location_uncertainty_m"})
 _CASUALTY_FIELDS = _INT_COLUMNS
@@ -139,6 +141,7 @@ class _Restorer:
         self._export_documents: dict[str, int] = {}
         self._organizations: dict[tuple, int] = {}
         self._incident_ids: dict[str, int] = {}
+        self._pending_links: list[tuple[str, int, str, list[dict[str, str]]]] = []
         manifest = json.loads((public_dir / "export_manifest.json").read_text(encoding="utf-8"))
         self.export_timestamp = manifest["export_timestamp"]
         self.rationale = (
@@ -289,7 +292,11 @@ class _Restorer:
         by_field: dict[str, list[dict[str, str]]] = {}
         for row in citations:
             by_field.setdefault(row["field_name"], []).append(row)
-        unknown = set(by_field) - set(_FIELD_ORDER)
+        if by_field.get("facility_id") and record.get("mine_site_ref"):
+            self._pending_links.append(
+                (public_id, incident_id, record["mine_site_ref"], by_field["facility_id"])
+            )
+        unknown = set(by_field) - set(_FIELD_ORDER) - _DEFERRED_FIELDS
         if unknown:
             raise RestoreError(f"{public_id}: cited fields with no replay order: {sorted(unknown)}")
         for field_name in _FIELD_ORDER:
@@ -344,7 +351,12 @@ class _Restorer:
         ).fetchone()
         uncited = []
         for column in columns:
-            if column in ("public_incident_id", "province_name", "related_public_incident_id"):
+            if column in (
+                "public_incident_id",
+                "province_name",
+                "related_public_incident_id",
+                "mine_site_ref",
+            ):
                 continue
             wanted = _typed(column, record.get(column))
             if current[column] != wanted:
@@ -667,6 +679,44 @@ class _Restorer:
         self._restore_incident_roles()
         self._restore_effects()
         self._restore_facilities()
+        self._restore_mine_links()
+
+    def _restore_mine_links(self) -> None:
+        """The documented site each accident is tied to, replayed as a decision
+        on facility_id now that the sites exist."""
+        for public_id, incident_id, ref, rows in self._pending_links:
+            site = self.conn.execute(
+                "SELECT facility_id FROM facilities WHERE external_ref = ?", (ref,)
+            ).fetchone()
+            if site is None:
+                raise RestoreError(f"{public_id}: mine_site_ref {ref} is not in facilities.csv")
+            value = str(site["facility_id"])
+            claim_ids = [
+                self._claim(
+                    self._cited_document(row),
+                    "incident",
+                    "facility_id",
+                    value,
+                    incident_id=incident_id,
+                    excerpt=row["short_evidence_excerpt"],
+                    section="restored from sources.csv",
+                )
+                for row in rows
+            ]
+            review.record_decision(
+                self.conn,
+                ClaimDecision(
+                    incident_id=incident_id,
+                    field_name="facility_id",
+                    selected_claim_id=claim_ids[0] if len(claim_ids) == 1 else None,
+                    decision="accept_claim" if len(claim_ids) == 1 else "manual_override",
+                    manual_value=None if len(claim_ids) == 1 else value,
+                    rationale_claim_ids=[] if len(claim_ids) == 1 else claim_ids,
+                    rationale=self.rationale,
+                    reviewer=self.reviewer,
+                ),
+            )
+            self.summary.decisions += 1
 
     # -- aggregate context ---------------------------------------------------
 

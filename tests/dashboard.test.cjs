@@ -58,23 +58,30 @@ test('provinces carry the record count as a shade, with no death circles', t => 
     'the sites layer leaves provinces unshaded');
 });
 
-test('by type of mining, each province shows one numbered mark per type, from the sources only', t => {
+test('mines and companies: each record sits once, under its mine, else its company, else neither', t => {
   const data = fixture();
-  const first = data.incidents[0].public_incident_id;
-  data.classifications[first].push({ system: 'project_commodity', code: 'chromium',
-    label_en: 'TEST chromium', label_tr: 'TEST krom', assertion_status: 'reported' });
+  const [first, second] = data.incidents;
+  first.mine_site_ref = 'TEST-site-A';
+  data.incident_organizations = { [second.public_incident_id]: [{ name: 'TEST Madencilik A.Ş.', role: 'operator', at_incident_date: true, assertion_status: 'reported' }] };
+  data.classifications[first.public_incident_id].push({ system: 'project_commodity', code: 'coal',
+    label_en: 'TEST hard coal', label_tr: 'TEST taş kömürü', assertion_status: 'reported' });
   const page = boot(t, { data });
-  page.document.querySelector('[data-view="types"]').click();
-  const marks = [...page.document.querySelectorAll('#map .type-badge')];
-  assert.deepEqual(marks.map(m => m.dataset.group).sort(), ['metal', 'unstated'],
-    'a record whose sources name no mineral is shown as type not stated, never guessed');
-  assert.equal(marks.every(m => m.textContent.trim().startsWith('1')), true);
-  assert.equal([...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill).length, 0,
-    'the provinces stay plain so the marks carry the count');
-  assert.match(page.document.getElementById('maplegend').textContent, /Type not stated \(1\)/);
-  assert.equal(new URL(page.window.location.href).searchParams.get('view'), 'types');
-  page.document.querySelector(`[data-id="${first}"]`).click();
-  assert.match(page.document.getElementById('detail-body').textContent, /Type of mining: TEST chromium/);
+  page.document.querySelector('[data-view="mines"]').click();
+  const marks = [...page.document.querySelectorAll('#map .unit-mark')];
+  assert.deepEqual(marks.map(m => m.dataset.unit).sort(),
+    ['TEST-A|mine:TEST-site-A', 'TEST-B|company:TEST Madencilik A.Ş.']);
+  assert.equal(page.document.querySelectorAll('#map .svg-site').length, 0,
+    'only mines with an accident are drawn in this view');
+  assert.equal([...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill).length, 0);
+  const list = page.document.getElementById('map-summary').textContent;
+  assert.match(list, /TEST saha A/);
+  assert.match(list, /TEST Madencilik A\.Ş\./);
+  assert.doesNotMatch(list, /Neither mine nor company named/, 'no empty group is listed');
+  assert.equal(new URL(page.window.location.href).searchParams.get('view'), 'mines');
+  page.document.querySelector(`[data-id="${first.public_incident_id}"]`).click();
+  const detail = page.document.getElementById('detail-body').textContent;
+  assert.match(detail, /Mine: TEST saha A/);
+  assert.match(detail, /Type of mining: TEST hard coal/);
 });
 
 test('timeline exposes small incidents and policies by year and can focus the map', t => {

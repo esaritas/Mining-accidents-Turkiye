@@ -409,7 +409,7 @@
     if (Number.isFinite(tt) && tt >= minY && tt <= maxY) state.to = tt;
     if (state.from > state.to) { const a = state.from; state.from = state.to; state.to = a; }
     if (["accidents", "sites", "both"].includes(q.get("layer"))) state.layer = q.get("layer");
-    if (["marks", "types"].includes(q.get("view"))) state.view = q.get("view");
+    if (["marks", "mines"].includes(q.get("view"))) state.view = q.get("view");
   }
 
   // ---- Language switch --------------------------------------------------------
@@ -643,19 +643,77 @@
   }
 
   const mineGroupLabel = g => t("grp_" + g);
-  // The records behind one numbered mark: what type the source names, if any.
-  function typeTipHtml(code, group, e) {
-    const list = (e?.all || []).filter(i => mineGroupOf(i) === group)
-      .sort((a, b) => (b.incident_start_datetime || "").localeCompare(a.incident_start_datetime || ""));
-    const rows = list.slice(0, 8).map(i => {
-      const c = mineTypeOf(i.public_incident_id);
-      return `${html(i.public_incident_id)} · ${html(fmtDate(i))} · ${fmt.format(i.fatalities_current)}` +
-        (c ? ` · ${html(LANG === "tr" ? c.label_tr : c.label_en)}` : "");
-    }).join("<br>");
-    return `<div class="t-title">${html(provinceName(code))}</div>` +
-      `<div>${html(mineGroupLabel(group))}: ${tf("sum_records", { n: list.length })}</div>` +
-      `<div class="t-meta">${rows}${list.length > 8 ? "<br>…" : ""}</div>` +
-      `<div class="t-meta">${t("prov_click")}</div>`;
+
+  // ---- Mines and companies ---------------------------------------------------
+  // Every accident record sits in exactly one unit of its province: the mine
+  // a decision ties it to (mine_site_ref, open question 50), else the company
+  // its sources name, else "neither named". Nothing is inferred to fill a gap.
+  const siteByRef = new Map(sites.map(s => [s.ref, s]));
+  const primaryOrg = id => orgsOf(id).slice().sort(byRole)[0] || null;
+  function unitsOf(list) {
+    const units = new Map();
+    for (const i of list) {
+      const site = i.mine_site_ref ? siteByRef.get(i.mine_site_ref) : null;
+      const org = site ? null : primaryOrg(i.public_incident_id);
+      const key = site ? "mine:" + site.ref : org ? "company:" + org.name : "none";
+      if (!units.has(key)) units.set(key, { key, kind: site ? "mine" : org ? "company" : "none",
+        title: site ? site.name : org ? org.name : t("mk_none"), site, records: [] });
+      units.get(key).records.push(i);
+    }
+    for (const u of units.values()) {
+      u.deaths = u.records.reduce((s, i) => s + (i.fatalities_current || 0), 0);
+      // Colour: the mine's own commodity where the site record gives one,
+      // otherwise what most of its accident sources name.
+      const tally = new Map();
+      for (const i of u.records) {
+        const g = mineGroupOf(i);
+        if (g !== "unstated") tally.set(g, (tally.get(g) || 0) + 1);
+      }
+      const ranked = [...tally].sort((x, y) => y[1] - x[1]);
+      u.group = u.site && u.site.commodity_code ? groupOf(u.site)
+        : ranked.length ? ranked[0][0] : "unstated";
+      const seen = new Map();
+      for (const i of u.records) for (const o of orgsOf(i.public_incident_id)) {
+        if (!seen.has(o.name)) seen.set(o.name, new Set());
+        seen.get(o.name).add(o.role);
+      }
+      u.companies = [...seen].map(([name, roles]) => ({ name, roles: [...roles] }));
+    }
+    const order = { mine: 0, company: 1, none: 2 };
+    return [...units.values()].sort((x, y) =>
+      order[x.kind] - order[y.kind] || x.title.localeCompare(y.title, LANG === "tr" ? "tr" : "en"));
+  }
+  const companyText = u => u.companies.map(c =>
+    `<span lang="tr">${html(c.name)}</span> <span class="t-meta">${c.roles.map(r => html(roleLabel(r))).join(", ")}</span>`)
+    .join("<br>");
+  let currentUnits = new Map();
+  function unitTipHtml(code, u) {
+    const rows = u.records.slice()
+      .sort((a, b) => (b.incident_start_datetime || "").localeCompare(a.incident_start_datetime || ""))
+      .slice(0, 8).map(i => {
+        const c = mineTypeOf(i.public_incident_id);
+        return `${html(i.public_incident_id)} · ${html(fmtDate(i))} · ${fmt.format(i.fatalities_current)}` +
+          (c ? ` · ${html(LANG === "tr" ? c.label_tr : c.label_en)}` : "");
+      }).join("<br>");
+    const siteOrgs = u.kind === "mine" && !u.companies.length && (u.site.organizations || []).length
+      ? `<div class="t-meta">${t("mc_site_orgs")}<br>` + u.site.organizations.map(o =>
+          `<span lang="tr">${html(o.name)}</span> ${html(roleLabel(o.role))}`).join("<br>") + `</div>` : "";
+    return `<div class="t-title"${u.kind === "none" ? "" : ' lang="tr"'}>${html(u.title)}</div>` +
+      `<div class="t-meta">${t("mk_" + u.kind)} · ${html(provinceName(code))}</div>` +
+      (u.companies.length ? `<div>${companyText(u)}</div>` : "") + siteOrgs +
+      `<div>${tf("mc_records", { n: u.records.length, d: fmt.format(u.deaths) })}</div>` +
+      `<div class="t-meta">${rows}${u.records.length > 8 ? "<br>…" : ""}</div>` +
+      `<div class="t-meta">${t("mc_fault")}</div>`;
+  }
+  // The shape says what the source named; the colour, the type of mining.
+  function unitSymbol(u, x, y) {
+    const fill = u.group === "unstated" ? "#c9ccd1" : GROUP_HEX[u.group];
+    const shape = u.kind === "mine"
+      ? `<path d="M${x},${y - 12} L${x + 12},${y} L${x},${y + 12} L${x - 12},${y} Z" fill="${fill}"></path>`
+      : u.kind === "company"
+        ? `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3" fill="${fill}"></rect>`
+        : `<circle cx="${x}" cy="${y}" r="8.5" fill="${fill}"></circle>`;
+    return shape + `<text x="${x}" y="${y + 4}" text-anchor="middle">${u.records.length}</text>`;
   }
 
   function renderMap(fi, fs) {
@@ -671,13 +729,13 @@
     const stats = provinceStats(fi, fs);
     const byId = new Map(fi.map(i => [i.public_incident_id, i]));
     const showAcc = state.layer !== "sites", showSites = state.layer !== "accidents";
-    const typeView = showAcc && state.view === "types";
+    const minesView = showAcc && state.view === "mines";
     // The province is the accident layer: its fill carries the record count.
     const parts = Object.keys(GEO.paths).map(code => {
       const e = stats.get(code), n = e?.records || 0;
-      // By type of mining, the numbered marks carry the count and the
+      // By mine and company, the numbered marks carry the count and the
       // provinces stay plain, so two colour scales never meet.
-      const fill = showAcc && !typeView ? recColor(n) : null;
+      const fill = showAcc && !minesView ? recColor(n) : null;
       const label = provinceName(code) + (showAcc && n ? ": " + tf("sum_records", { n }) : "");
       return `<path class="tr-prov${n ? " has-data" : ""}${state.province === code ? " is-selected" : ""}" ` +
         (fill ? `style="fill:${fill}" ` : "") +
@@ -691,7 +749,8 @@
     // Sites are shown per province, one mark each, whether or not the source
     // published coordinates (project owner, 2026-10-22).
     const coarse = new Map();
-    if (showSites) for (const site of fs) {
+    // In the mines view only mines with an accident are drawn, as units.
+    if (showSites && !minesView) for (const site of fs) {
       if (!GEO.anchors[site.province_code]) continue;
       if (!coarse.has(site.province_code)) coarse.set(site.province_code, []);
       coarse.get(site.province_code).push(site);
@@ -702,28 +761,44 @@
       const [x, y] = GEO.anchors[code];
       const label = `${provinceName(code)}: ${tf("site_n", { n: list.length })}`;
       boxes.push([x - SITE_R, y - SITE_R, x + SITE_R, y + SITE_R]);
-      marks.push(`<g class="svg-site${typeView ? " is-muted" : ""}" data-sitekey="${html(list.map(s => s.ref).join("|"))}" tabindex="0" role="button" aria-label="${html(label)}">` +
+      marks.push(`<g class="svg-site" data-sitekey="${html(list.map(s => s.ref).join("|"))}" tabindex="0" role="button" aria-label="${html(label)}">` +
         `<circle class="hit" cx="${x}" cy="${y}" r="13"></circle>` +
         `${siteSymbol(x, y, list)}<title>${html(label)}</title></g>`);
     }
-    // By type of mining: one numbered mark per type present in a province,
-    // in the site colours, with how many records it holds. A row sits above
-    // the province's site mark so the two never cover each other.
-    if (typeView) for (const [code, e] of stats) {
-      const a = GEO.anchors[code];
-      if (!a || !e.records) continue;
-      const tally = new Map();
-      for (const i of e.all) tally.set(mineGroupOf(i), (tally.get(mineGroupOf(i)) || 0) + 1);
-      const groups = MINE_GROUPS.filter(g => tally.has(g));
-      const step = 2 * BADGE_R + 2, y = coarse.has(code) ? a[1] - SITE_R - BADGE_R - 2 : a[1];
-      groups.forEach((g, k) => {
-        const x = a[0] + (k - (groups.length - 1) / 2) * step, n = tally.get(g);
-        const label = `${provinceName(code)}: ${mineGroupLabel(g)}, ${tf("sum_records", { n })}`;
-        boxes.push([x - BADGE_R, y - BADGE_R, x + BADGE_R, y + BADGE_R]);
-        marks.push(`<g class="type-badge${g === "unstated" ? " unstated" : ""}" data-prov="${html(code)}" data-group="${g}" ` +
-          `tabindex="0" role="button" aria-label="${html(label)}">` +
-          `<circle cx="${x}" cy="${y}" r="${BADGE_R}"${g === "unstated" ? "" : ` fill="${GROUP_HEX[g]}"`}></circle>` +
-          `<text x="${x}" y="${y + 4}" text-anchor="middle">${n}</text><title>${html(label)}</title></g>`);
+    // Mines and companies: one numbered mark per unit, in a small grid on the
+    // province, three to a row. The provinces with the most units are placed
+    // first; a later group that would touch one already placed moves by one
+    // mark's width until it is clear, so no number is ever covered.
+    currentUnits = new Map();
+    const placed = [];
+    const touches = box => placed.some(b =>
+      box[0] < b[2] + 2 && box[2] + 2 > b[0] && box[1] < b[3] + 2 && box[3] + 2 > b[1]);
+    const groups = minesView ? [...stats].filter(([code, e]) => GEO.anchors[code] && e.records)
+      .map(([code, e]) => [code, unitsOf(e.all)]).sort((x, y) => y[1].length - x[1].length) : [];
+    for (const [code, units] of groups) {
+      const a = GEO.anchors[code], step = 26;
+      const perRow = Math.min(3, units.length), rows = Math.ceil(units.length / perRow);
+      const cell = k => {
+        const row = Math.floor(k / perRow), inRow = Math.min(perRow, units.length - row * perRow);
+        return [((k % perRow) - (inRow - 1) / 2) * step, (row - (rows - 1) / 2) * step];
+      };
+      const shifts = [[0, 0], [0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [0, 2], [1, -1],
+        [-1, -1], [2, 0], [-2, 0], [0, 3]].map(([dx, dy]) => [dx * step, dy * step]);
+      const boxesAt = ([dx, dy]) => units.map((_, k) => {
+        const [cx, cy] = cell(k), x = a[0] + cx + dx, y = a[1] + cy + dy;
+        return [x - 12, y - 12, x + 12, y + 12];
+      });
+      const shift = shifts.find(s => !boxesAt(s).some(touches)) || [0, 0];
+      units.forEach((u, k) => {
+        const [cx, cy] = cell(k), x = a[0] + cx + shift[0], y = a[1] + cy + shift[1];
+        placed.push([x - 12, y - 12, x + 12, y + 12]);
+        const id = `${code}|${u.key}`;
+        currentUnits.set(id, { code, unit: u });
+        const label = `${u.title}, ${provinceName(code)}: ${tf("mc_records", { n: u.records.length, d: fmt.format(u.deaths) })}`;
+        boxes.push([x - 12, y - 12, x + 12, y + 12]);
+        marks.push(`<g class="unit-mark unit-${u.kind}${u.group === "unstated" ? " unstated" : ""}" ` +
+          `data-prov="${html(code)}" data-unit="${html(id)}" tabindex="0" role="button" aria-label="${html(label)}">` +
+          `${unitSymbol(u, x, y)}<title>${html(label)}</title></g>`);
       });
     }
     // Environmental records are never red: on this map red means a person
@@ -774,7 +849,7 @@
   // most of them produce. It is a diamond because a circle on this map would
   // read as an accident, and it has one size: how many sites a province holds
   // is in the tooltip, and sized marks competed with the province colours.
-  const SITE_R = 6.5, BADGE_R = 9;
+  const SITE_R = 6.5;
   function siteSymbol(x, y, list) {
     const sites = Array.isArray(list) ? list : [list];
     // A province can hold more than one kind of mine. The mark takes the
@@ -792,6 +867,26 @@
     return `<path class="site-symbol" d="M${x},${y - r} L${x + r},${y} ` +
       `L${x},${y + r} L${x - r},${y} Z" fill="${colour}"></path>`;
   }
+  // The same units as a list: by mine, then by company, by name. Never sorted
+  // by deaths, because this register is not a ranking.
+  function mineListHtml() {
+    const all = [...currentUnits.entries()];
+    const section = kind => {
+      const rows = all.filter(([, v]) => v.unit.kind === kind)
+        .sort((x, y) => x[1].unit.title.localeCompare(y[1].unit.title, LANG === "tr" ? "tr" : "en")
+          || provinceName(x[1].code).localeCompare(provinceName(y[1].code), "tr"));
+      if (!rows.length) return "";
+      return `<h4>${t("mk_" + kind)}</h4>` + rows.map(([id, { code, unit: u }]) =>
+        `<button type="button" class="mc-row" data-unit-focus="${html(id)}">` +
+        `<b${kind === "none" ? "" : ' lang="tr"'}>${html(kind === "none" ? provinceName(code) : u.title)}</b>` +
+        (kind === "none" ? "" : ` · ${html(provinceName(code))}`) +
+        (u.companies.length && kind === "mine" ? `<br><span lang="tr">${html(u.companies.map(c => c.name).join(", "))}</span>` : "") +
+        `<br>${tf("mc_records", { n: u.records.length, d: fmt.format(u.deaths) })}</button>`).join("");
+    };
+    return `<h3>${t("mc_h")}</h3><p class="note">${t("mc_note")}</p>` +
+      `<div class="mc-list">${section("mine")}${section("company")}${section("none")}</div>`;
+  }
+
   function renderMapSummary(fi, fs) {
     const count=fi.reduce((sum,i)=>sum+(i.fatalities_current || 0),0);
     const located=fi.filter(hasFacilityLocation).length;
@@ -803,6 +898,11 @@
       (disputed ? `<p>${tf("sum_disputed",{n:disputed})}</p>` : "")+
       `<p>${t("sum_action")}</p>`+fi.slice().sort((a,b)=>(b.incident_start_datetime || "").localeCompare(a.incident_start_datetime || "")).slice(0,4).map(i=>`<button type="button" data-open="${html(i.public_incident_id)}">${html(displayTitle(i))}<br>${html(fmtDate(i))} · ${fmt.format(i.fatalities_current)}</button>`).join("");
     host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.open)));
+    if (state.layer !== "sites" && state.view === "mines") host.innerHTML = mineListHtml();
+    host.querySelectorAll("[data-unit-focus]").forEach(b => b.addEventListener("click", () => {
+      const mark = document.querySelector(`#map [data-unit="${CSS.escape(b.dataset.unitFocus)}"]`);
+      if (mark) mark.focus();
+    }));
     if (state.layer === "sites") host.innerHTML = "";
     const breakdown = document.getElementById("site-breakdown");
     if (breakdown) {
@@ -816,6 +916,7 @@
     const provinces = new Set(fs.filter(s=>GEO.anchors[s.province_code])
       .map(s=>s.province_code)).size;
     document.getElementById("site-coverage").textContent = (state.layer === "accidents" ? t("site_hidden")+" " : "") +
+      (state.layer === "both" && state.view === "mines" ? t("site_hidden_mines")+" " : "") +
       tf("site_coverage", {n:fs.length,mapped,provinces,unmapped:fs.length-mapped});
   }
 
@@ -866,7 +967,8 @@
           `<div class="t-meta">${html(i.public_incident_id)} · ${t("loc_approx")}</div>`;
       }
       const code = hit.dataset.prov;
-      if (hit.dataset.group) return typeTipHtml(code, hit.dataset.group, stats.get(code));
+      if (hit.dataset.unit && currentUnits.has(hit.dataset.unit))
+        return unitTipHtml(code, currentUnits.get(hit.dataset.unit).unit);
       return provinceTipHtml(code, stats.get(code));
     };
 
@@ -889,7 +991,7 @@
       tip.style.display = "none";
       svgEl.querySelectorAll(".is-hover").forEach(n => n.classList.remove("is-hover"));
     };
-    const SEL = ".mark-wrap, .type-badge, .svg-site, .svg-env, .tr-prov";
+    const SEL = ".mark-wrap, .unit-mark, .svg-site, .svg-env, .tr-prov";
 
     svgEl.addEventListener("mousemove", ev => {
       if (tipPinned) return;
@@ -968,16 +1070,25 @@
     // A phone gets the same key in fewer words: the legend was taller than the
     // map it explains.
     const tight = matchMedia("(max-width: 640px)").matches;
-    const mineKey = () => {
+    const shapeKey = () => {
+      const placed = fi.filter(r => GEO.anchors[r.province_code]);
+      const kinds = { mine: 0, company: 0, none: 0 };
+      for (const u of unitsOf(placed)) kinds[u.kind] += u.records.length;
+      const sym = { mine: `<path d="M8,1 L15,8 L8,15 L1,8 Z" fill="var(--ink-2)"></path>`,
+        company: `<rect x="2" y="2" width="12" height="12" rx="2" fill="var(--ink-2)"></rect>`,
+        none: `<circle cx="8" cy="8" r="5.5" fill="var(--ink-2)"></circle>` };
+      const shapes = ["mine", "company", "none"].filter(k => kinds[k]).map(k =>
+        `<span><svg class="lg-sym" viewBox="0 0 16 16" aria-hidden="true">${sym[k]}</svg>` +
+        `${t("mk_" + k)} (${kinds[k]})</span>`).join("");
       const counts = new Map();
-      for (const i of fi.filter(r => GEO.anchors[r.province_code])) counts.set(mineGroupOf(i), (counts.get(mineGroupOf(i)) || 0) + 1);
-      return MINE_GROUPS.filter(g => counts.has(g)).map(g =>
-        `<span><i class="key-badge${g === "unstated" ? " unstated" : ""}"` +
-        `${g === "unstated" ? "" : ` style="background:${GROUP_HEX[g]}"`}></i>` +
-        `${html(mineGroupLabel(g))} (${counts.get(g)})</span>`).join("");
+      for (const i of placed) counts.set(mineGroupOf(i), (counts.get(mineGroupOf(i)) || 0) + 1);
+      const colours = MINE_GROUPS.filter(g => counts.has(g)).map(g =>
+        `<span><i class="key-badge" style="background:${g === "unstated" ? "#c9ccd1" : GROUP_HEX[g]}"></i>` +
+        `${html(mineGroupLabel(g))}</span>`).join("");
+      return `<div class="lg-row lg-types"><span>${t("lg_mines")}</span>${shapes}</div>` +
+        `<div class="lg-row lg-types"><span>${t("lg_mine_colour")}</span>${colours}</div>`;
     };
-    const accLegend = state.view === "types"
-      ? `<div class="lg-row lg-types"><span>${t("lg_types")}</span>${mineKey()}</div>`
+    const accLegend = state.view === "mines" ? shapeKey()
       : `<div class="lg-row"><span>${t("lg_records")}</span>${recordKey()}</div>`;
     const colorKey = ["coal", "metal", "mineral", "other"].map(group =>
       `<span><i class="comm-chip round" style="background:${GROUP_HEX[group]}"></i>` +
@@ -995,7 +1106,7 @@
         `${tf("lg_env", { n: ENV().length })}</span>`
       : "";
     document.getElementById("maplegend").innerHTML = (state.layer !== "sites" ? accLegend : "") +
-      (state.layer !== "accidents"
+      (state.layer !== "accidents" && state.view !== "mines"
         ? `<div class="lg-sites"><div class="site-key">${colorKey}</div>` +
           `<div class="site-key">${typeKey}${envKey}</div></div>`
         : (envKey ? `<div class="lg-sites"><div class="site-key">${envKey}</div></div>` : ""));
@@ -1708,7 +1819,7 @@
     canonical_title_tr:t("fl_title_tr"),canonical_title_en:t("fl_title_en"),
     date_precision:t("fl_date_precision"),casualty_status:t("fl_casualty_status"),
     coordinate_precision:t("view_locations"),missing_current:t("fl_missing"),
-    commodity:t("d_mine_type")})[field]
+    commodity:t("d_mine_type"),facility_id:t("d_mine")})[field]
     || field || t("field_unknown");
   let detailOpener = null;
   function openDetail(id) {
@@ -1729,6 +1840,10 @@
       row(t("rh_date"), html(fmtDate(i)) + (i.date_precision
         ? ` <span class="pill">${html(vocab("date_precisions", i.date_precision))}</span>` : "")) +
       row(t("rh_prov"), html(provinceName(i.province_code))) +
+      row(t("d_mine"), i.mine_site_ref && siteByRef.get(i.mine_site_ref)
+        ? `<span lang="tr">${html(siteByRef.get(i.mine_site_ref).name)}</span> ` +
+          sourceLink(siteByRef.get(i.mine_site_ref).source_url, t("wikidata_src"))
+        : `<span class="t-meta">${t("mk_unlinked")}</span>`) +
       row(t("d_mine_type"), mineType
         ? html(LANG === "tr" ? mineType.label_tr : mineType.label_en)
         : `<span class="t-meta">${t("grp_unstated")}</span>`) +

@@ -352,16 +352,18 @@
      outline so they read on the darkest class as well as the lightest. */
   .prov-outline { fill:none; stroke:var(--ink-1); stroke-width:2.5; pointer-events:none; }
   /* By type of mining: a numbered mark per type of mine in a province. */
-  .type-badge { cursor:pointer; }
-  /* In that view the sites step back: same colours, so they must not compete. */
-  .svg-site.is-muted .site-symbol { opacity:.35; }
-  .svg-site.is-muted.is-hover .site-symbol, .svg-site.is-muted:focus-visible .site-symbol { opacity:1; }
-  .type-badge circle { stroke:#fff; stroke-width:1.8; }
-  .type-badge.unstated circle { fill:#fff; stroke:#8a8f96; stroke-width:1.6; }
-  .type-badge text { font:700 11px system-ui,sans-serif; fill:#fff; pointer-events:none; }
-  .type-badge.unstated text { fill:var(--ink-2); }
-  .type-badge:focus { outline:none; }
-  .type-badge.is-hover circle, .type-badge:focus-visible circle { stroke:var(--ink-1); stroke-width:2.6; }
+  /* Mines and companies: one numbered mark per mine, company or neither. */
+  .unit-mark { cursor:pointer; }
+  .unit-mark path, .unit-mark rect, .unit-mark circle { stroke:#fff; stroke-width:1.8; }
+  .unit-mark text { font:700 11px system-ui,sans-serif; fill:#fff; pointer-events:none; }
+  .unit-mark.unstated text { fill:var(--ink-1); }
+  .unit-mark:focus { outline:none; }
+  .unit-mark.is-hover path, .unit-mark.is-hover rect, .unit-mark.is-hover circle,
+  .unit-mark:focus-visible path, .unit-mark:focus-visible rect, .unit-mark:focus-visible circle {
+    stroke:var(--ink-1); stroke-width:2.6; }
+  .map-summary h4 { margin:14px 0 4px; font:600 12px/1.4 system-ui,sans-serif; color:var(--ink-2); }
+  .map-summary .mc-list { max-height:460px; overflow-y:auto; }
+  .map-summary .note { font-size:12px; color:var(--ink-muted); }
   .mark-wrap .hit, .svg-site .hit, .svg-env .hit { fill:transparent; stroke:none; }
   .env-symbol { paint-order:stroke; }
   .svg-env .env-symbol { filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }

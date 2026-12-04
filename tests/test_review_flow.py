@@ -246,3 +246,59 @@ def test_public_id_assignment_and_merge_redirect(
     # The sequence remains burned even after the merge.
     third = make_incident(conn, incident_start_datetime="2099-07-01T00:00:00+03:00")
     assert review.assign_public_incident_id(conn, third, "TEST-reviewer") == "TR-MINE-2099-0003"
+
+
+def test_the_mine_link_is_a_decided_field(conn: sqlite3.Connection) -> None:
+    """facility_id changes only through a decision, and must name a real site."""
+    doc = make_source_document(conn)
+    incident = make_incident(conn)
+    site = conn.execute(
+        "INSERT INTO facilities (facility_name_tr, facility_name_normalized, facility_type) "
+        "VALUES ('TEST Kömür Ocağı', 'test komur ocagi', 'mine_unspecified')"
+    ).lastrowid
+    claim = make_claim(
+        conn,
+        doc,
+        incident_id=incident,
+        field_name="facility_id",
+        raw_value="TEST Kömür Ocağı",
+        normalized_value=str(site),
+    )
+    review.record_decision(
+        conn,
+        ClaimDecision(
+            incident_id=incident,
+            field_name="facility_id",
+            decision="accept_claim",
+            selected_claim_id=claim,
+            rationale="TEST: the source names the mine",
+            reviewer="TEST-reviewer",
+        ),
+    )
+    row = conn.execute(
+        "SELECT facility_id FROM incidents WHERE incident_id = ?", (incident,)
+    ).fetchone()
+    assert row["facility_id"] == site
+
+    missing = make_claim(
+        conn,
+        doc,
+        incident_id=incident,
+        field_name="facility_id",
+        raw_value="TEST nowhere",
+        normalized_value="999999",
+    )
+    active = review.get_active_decision(conn, incident, "facility_id")
+    with pytest.raises(sqlite3.IntegrityError):
+        review.record_decision(
+            conn,
+            ClaimDecision(
+                incident_id=incident,
+                field_name="facility_id",
+                decision="accept_claim",
+                selected_claim_id=missing,
+                rationale="TEST: a site that does not exist",
+                reviewer="TEST-reviewer",
+                supersedes_decision_id=int(active["decision_id"]),
+            ),
+        )

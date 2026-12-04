@@ -35,10 +35,13 @@ CANONICAL_INCIDENT_FIELDS = frozenset(
         "injuries_current",
         "missing_current",
         "casualty_status",
+        # The documented mine the accident happened at (open question 50).
+        "facility_id",
     }
 )
 _INT_FIELDS = frozenset({"fatalities_current", "injuries_current", "missing_current"})
 _FLOAT_FIELDS = frozenset({"latitude", "longitude", "location_uncertainty_m"})
+_REFERENCE_FIELDS = frozenset({"facility_id"})
 _CASUALTY_FIELDS = _INT_FIELDS
 
 
@@ -105,7 +108,7 @@ def _claim_row(conn: sqlite3.Connection, claim_id: int) -> sqlite3.Row:
 def _coerce(field_name: str, value: str | None) -> object:
     if value is None:
         return None
-    if field_name in _INT_FIELDS:
+    if field_name in _INT_FIELDS or field_name in _REFERENCE_FIELDS:
         return int(value)
     if field_name in _FLOAT_FIELDS:
         return float(value)
