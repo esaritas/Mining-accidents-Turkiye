@@ -56,6 +56,7 @@ PROJECT_CLASSIFICATION_VOCABULARIES: dict[str, str] = {
     "project_environmental_mechanism": "environmental_mechanisms",
     "project_mode_of_harm": "modes_of_harm",
     "project_contributing_condition": "contributing_conditions",
+    "project_commodity": "commodities",
 }
 
 

@@ -6,6 +6,25 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Accidents by type of mining (2026-12-04)
+
+- **"By type of mining" replaces "Location precision" on the map.** Each
+  province shows one numbered mark per type of mine (coal and lignite, metal
+  ore, industrial mineral, type not stated), so several accidents at different
+  kinds of mine in one province are visible. The tooltip lists the records.
+  Provinces stay plain and site marks are faded in this view.
+- **Type of mine from the sources, 45 of 70 records.** Each one rests on a
+  quote checked word for word (the list article, the Chamber of Mining
+  Engineers' 2010-2020 report, three archived articles and two statements on
+  file). Nothing is inferred from the kind of event; 25 records stay "type not
+  stated". Classification system `project_commodity` (migration 007),
+  commodity vocabulary 1.2 (`coal_unspecified`, `feldspar`, `magnesite`). The
+  coding rule is open question 49, PROPOSED.
+- **The record panel** has a "Type of mining" row.
+- **Possible duplicate flagged, not removed:** TR-MINE-2014-0003 repeats the
+  list entry of TR-MINE-1983-0003, and its date is the citation's access
+  date. A dated notice is on the record until a reviewer decides.
+
 ### Quieter map (2026-12-03)
 
 - **Provinces are shaded by the number of published records** the filters

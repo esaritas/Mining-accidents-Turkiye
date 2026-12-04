@@ -351,7 +351,17 @@
   /* Province shading carries the record count; marks sit on top with a white
      outline so they read on the darkest class as well as the lightest. */
   .prov-outline { fill:none; stroke:var(--ink-1); stroke-width:2.5; pointer-events:none; }
-  .loc-dot { fill:var(--ink-1); stroke:#fff; stroke-width:1.8; }
+  /* By type of mining: a numbered mark per type of mine in a province. */
+  .type-badge { cursor:pointer; }
+  /* In that view the sites step back: same colours, so they must not compete. */
+  .svg-site.is-muted .site-symbol { opacity:.35; }
+  .svg-site.is-muted.is-hover .site-symbol, .svg-site.is-muted:focus-visible .site-symbol { opacity:1; }
+  .type-badge circle { stroke:#fff; stroke-width:1.8; }
+  .type-badge.unstated circle { fill:#fff; stroke:#8a8f96; stroke-width:1.6; }
+  .type-badge text { font:700 11px system-ui,sans-serif; fill:#fff; pointer-events:none; }
+  .type-badge.unstated text { fill:var(--ink-2); }
+  .type-badge:focus { outline:none; }
+  .type-badge.is-hover circle, .type-badge:focus-visible circle { stroke:var(--ink-1); stroke-width:2.6; }
   .mark-wrap .hit, .svg-site .hit, .svg-env .hit { fill:transparent; stroke:none; }
   .env-symbol { paint-order:stroke; }
   .svg-env .env-symbol { filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
@@ -369,8 +379,10 @@
   .maplegend .lg-sites { display:flex; flex-direction:column; gap:8px; flex:1 1 340px; }
   .maplegend .lg-note { color:var(--ink-muted); }
   @media (max-width:700px) { .maplegend .lg-sites { flex-basis:100%; } }
-  .maplegend .key-dot { width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--ink-1);
-    border:1.5px solid #fff;box-shadow:0 0 0 1px var(--grid);vertical-align:middle; }
+  .maplegend .lg-types { align-items:center; gap:6px 14px; }
+  .maplegend .key-badge { width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:middle;
+    margin-right:5px;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--grid); }
+  .maplegend .key-badge.unstated { background:#fff;border:1.5px solid #8a8f96;box-shadow:none; }
   .smallmults { margin-top:16px; }
   .sm-item { border:1px solid var(--grid); background:#f8fafb; padding:12px; }
   .sm-item.is-sel { border-color:var(--loss); }

@@ -141,10 +141,13 @@ assertion status ships with every row.
 
 ### incident_classifications
 `classification_system`
-(`project_hazard|project_event_mechanism|project_mode_of_harm|project_contributing_condition|ESAW|ICSE|NACE|other`),
+(`project_hazard|project_event_mechanism|project_mode_of_harm|project_contributing_condition|project_environmental_mechanism|project_commodity|ESAW|ICSE|NACE|other`),
 `classification_level`, `classification_code`, bilingual labels,
 `assertion_status`, `source_claim_id`, `review_status`. `project_*` rows need
 `source_claim_id` to reach `reviewed` (validator + QC rule).
+`project_commodity` (migration 007) is the type of mine an accident's source
+names, coded against `commodities.csv`; at most one per record, and a record
+whose sources name no mineral has none (open question 49).
 
 ### recommendations — source findings only
 `recommendation_text`, `recommendation_category`, `responsible_actor`,

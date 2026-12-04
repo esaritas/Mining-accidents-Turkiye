@@ -13,8 +13,11 @@ the number of published records** the filters leave in it, with fixed classes
 1, 2, 3-4, 5-9 and 10+ so a shade means the same thing while filtering; deaths
 are given in the side panel and the tooltips. Documented sites are one
 fixed-size diamond per province on top of the shading, and environmental
-records are triangles. The "Location precision" view adds a dot for each record
-with facility-level coordinates; no other record is drawn as a point. See
+records are triangles. The "By type of mining" view leaves the provinces
+plain and draws, in each province, one numbered mark per type of mine (coal and
+lignite, metal ore, industrial mineral, other, type not stated) in the site
+colours; the number is how many records it holds, and its tooltip lists them.
+The type comes only from what a record's sources say (open question 49). See
 implementation notes G to I in `docs/open_questions.md`.
 
 ```

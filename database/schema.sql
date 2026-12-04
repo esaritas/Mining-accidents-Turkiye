@@ -226,7 +226,7 @@ CREATE TABLE "incident_classifications" (
     classification_system TEXT NOT NULL CHECK (classification_system IN
         ('project_hazard', 'project_event_mechanism', 'project_mode_of_harm',
          'project_contributing_condition', 'project_environmental_mechanism',
-         'ESAW', 'ICSE', 'NACE', 'other')),
+         'project_commodity', 'ESAW', 'ICSE', 'NACE', 'other')),
     classification_level TEXT,
     classification_code TEXT NOT NULL,       -- project_* codes validated against vocabularies
     classification_label_tr TEXT,

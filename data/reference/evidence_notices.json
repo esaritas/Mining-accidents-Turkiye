@@ -77,5 +77,20 @@
         "url": "https://dergipark.org.tr/tr/download/article-file/374472"
       }
     ]
+  },
+  {
+    "id": "EV-20261204-01",
+    "public_incident_id": "TR-MINE-2014-0003",
+    "field": "incident_start_datetime",
+    "status": "pending_human_review",
+    "checked_at": "2026-12-04",
+    "text_en": "This record appears to repeat TR-MINE-1983-0003. Its only source is the list article's entry for July 1983 (Yeniçeltek, firedamp explosion, 5 deaths), the same entry that record cites. The date 29 June 2014 matches the access date printed in that entry's citation, not an accident date. Until a reviewer decides, the record stays published and its 5 deaths are counted.",
+    "text_tr": "Bu kayıt, TR-MINE-1983-0003 kaydını tekrarlıyor görünüyor. Tek kaynağı, liste maddesinin Temmuz 1983 girdisidir (Yeniçeltek, grizu patlaması, 5 ölüm); o kayıt da aynı girdiye dayanıyor. 29 Haziran 2014 tarihi bir kaza tarihi değil, o girdinin kaynakçasındaki erişim tarihidir. Bir incelemeci karar verene kadar kayıt yayında kalıyor ve 5 ölüm toplama dâhil ediliyor.",
+    "sources": [
+      {
+        "label": "Vikipedi · Türkiye'deki madencilik kazaları listesi (oldid 38077759)",
+        "url": "https://tr.wikipedia.org/w/index.php?title=T%C3%BCrkiye%27deki_madencilik_kazalar%C4%B1_listesi&oldid=38077759"
+      }
+    ]
   }
 ]

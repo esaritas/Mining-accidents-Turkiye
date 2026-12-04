@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:55:50Z",
+  "generated_at": "2026-12-04T08:58:37Z",
   "resources": {
     "environmental_classifications": {
       "error_count": 0,
@@ -34,7 +34,7 @@
     "incident_classifications": {
       "error_count": 0,
       "errors": [],
-      "rows": 80
+      "rows": 125
     },
     "incident_organization_roles": {
       "error_count": 0,

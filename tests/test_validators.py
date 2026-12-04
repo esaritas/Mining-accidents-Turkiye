@@ -34,6 +34,14 @@ def test_classification_code_validation() -> None:
     assert validators.validate_classification_code("ESAW", "TEST-EXTERNAL") == "TEST-EXTERNAL"
 
 
+def test_commodity_classification_uses_the_commodity_vocabulary() -> None:
+    # A source that says only "kömür" has its own code; nothing is guessed.
+    code = validators.validate_classification_code("project_commodity", "coal_unspecified")
+    assert code == "coal_unspecified"
+    with pytest.raises(validators.ValidationError):
+        validators.validate_classification_code("project_commodity", "TEST-not-a-mineral")
+
+
 def test_iso_datetime_validation() -> None:
     assert (
         validators.validate_iso_datetime("2099-01-01T03:15:00+03:00") == "2099-01-01T03:15:00+03:00"

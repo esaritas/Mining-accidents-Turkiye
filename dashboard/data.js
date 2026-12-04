@@ -4100,6 +4100,13 @@ window.MINING_DATA = {
     "TR-MINE-1983-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4114,6 +4121,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-1983-0002": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4148,6 +4162,13 @@ window.MINING_DATA = {
     "TR-MINE-1987-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
@@ -4155,6 +4176,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-1990-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4173,6 +4201,13 @@ window.MINING_DATA = {
     "TR-MINE-1990-0002": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4187,6 +4222,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-1992-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "fire",
@@ -4226,6 +4268,13 @@ window.MINING_DATA = {
     "TR-MINE-1995-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4240,6 +4289,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2003-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4274,6 +4330,13 @@ window.MINING_DATA = {
     "TR-MINE-2004-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4288,6 +4351,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2004-0002": [
+      {
+        "assertion_status": "reported",
+        "code": "copper",
+        "label_en": "copper",
+        "label_tr": "bakır",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "fire",
@@ -4306,6 +4376,13 @@ window.MINING_DATA = {
     "TR-MINE-2005-0001": [
       {
         "assertion_status": "reported",
+        "code": "lignite",
+        "label_en": "lignite",
+        "label_tr": "linyit",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4320,6 +4397,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2006-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4354,6 +4438,13 @@ window.MINING_DATA = {
     "TR-MINE-2010-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4377,6 +4468,13 @@ window.MINING_DATA = {
     "TR-MINE-2010-0002": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "fire",
         "label_en": "fire",
         "label_tr": "yangın",
@@ -4390,7 +4488,23 @@ window.MINING_DATA = {
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2010-0003": [
+      {
+        "assertion_status": "reported",
+        "code": "chromium",
+        "label_en": "chromium",
+        "label_tr": "krom",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2010-0004": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4409,6 +4523,13 @@ window.MINING_DATA = {
     "TR-MINE-2010-0005": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
@@ -4418,13 +4539,36 @@ window.MINING_DATA = {
     "TR-MINE-2011-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
         "label_tr": "heyelan/şev kayması",
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2012-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2013-0002": [
+      {
+        "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4443,6 +4587,13 @@ window.MINING_DATA = {
     "TR-MINE-2014-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "fire",
         "label_en": "fire",
         "label_tr": "yangın",
@@ -4457,6 +4608,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2014-0004": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "flooding_or_inrush",
@@ -4484,6 +4642,13 @@ window.MINING_DATA = {
     "TR-MINE-2014-0009": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4509,6 +4674,13 @@ window.MINING_DATA = {
     "TR-MINE-2014-0011": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "gas_explosion",
         "label_en": "gas explosion",
         "label_tr": "gaz (grizu) patlaması",
@@ -4525,6 +4697,13 @@ window.MINING_DATA = {
     "TR-MINE-2014-0012": [
       {
         "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
@@ -4532,6 +4711,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2014-0013": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "loss_of_vehicle_control",
@@ -4552,10 +4738,26 @@ window.MINING_DATA = {
     "TR-MINE-2015-0002": [
       {
         "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
+      }
+    ],
+    "TR-MINE-2015-0003": [
+      {
+        "assertion_status": "reported",
+        "code": "chromium",
+        "label_en": "chromium",
+        "label_tr": "krom",
+        "system": "project_commodity"
       }
     ],
     "TR-MINE-2015-0004": [
@@ -4567,7 +4769,23 @@ window.MINING_DATA = {
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2015-0007": [
+      {
+        "assertion_status": "reported",
+        "code": "chromium",
+        "label_en": "chromium",
+        "label_tr": "krom",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2016-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "copper",
+        "label_en": "copper",
+        "label_tr": "bakır",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
@@ -4586,6 +4804,13 @@ window.MINING_DATA = {
     "TR-MINE-2017-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "methane",
         "label_en": "methane",
         "label_tr": "metan (grizu)",
@@ -4595,6 +4820,13 @@ window.MINING_DATA = {
     "TR-MINE-2017-0002": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
@@ -4602,6 +4834,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2017-0003": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
@@ -4629,6 +4868,13 @@ window.MINING_DATA = {
     "TR-MINE-2019-0003": [
       {
         "assertion_status": "reported",
+        "code": "feldspar",
+        "label_en": "feldspar",
+        "label_tr": "feldspat",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
         "label_en": "landslide or slope failure",
         "label_tr": "heyelan/şev kayması",
@@ -4636,6 +4882,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2019-0004": [
+      {
+        "assertion_status": "reported",
+        "code": "marble",
+        "label_en": "marble",
+        "label_tr": "mermer",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "fall_of_object",
@@ -4647,13 +4900,36 @@ window.MINING_DATA = {
     "TR-MINE-2020-0001": [
       {
         "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2021-0002": [
+      {
+        "assertion_status": "reported",
+        "code": "chromium",
+        "label_en": "chromium",
+        "label_tr": "krom",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2021-0004": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
@@ -4681,13 +4957,36 @@ window.MINING_DATA = {
     "TR-MINE-2021-0006": [
       {
         "assertion_status": "reported",
+        "code": "magnesite",
+        "label_en": "magnesite",
+        "label_tr": "manyezit",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "loss_of_vehicle_control",
         "label_en": "loss of vehicle control",
         "label_tr": "aracın kontrolden çıkması",
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2021-0008": [
+      {
+        "assertion_status": "reported",
+        "code": "marble",
+        "label_en": "marble",
+        "label_tr": "mermer",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2022-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "gas_explosion",
@@ -4704,6 +5003,13 @@ window.MINING_DATA = {
       }
     ],
     "TR-MINE-2024-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "gold",
+        "label_en": "gold",
+        "label_tr": "altın",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "landslide_or_slope_failure",
@@ -4740,13 +5046,36 @@ window.MINING_DATA = {
     "TR-MINE-2024-0005": [
       {
         "assertion_status": "reported",
+        "code": "coal",
+        "label_en": "hard coal",
+        "label_tr": "taş kömürü",
+        "system": "project_commodity"
+      },
+      {
+        "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
         "label_en": "roof or ground collapse",
         "label_tr": "tavan çökmesi/göçük",
         "system": "project_event_mechanism"
       }
     ],
+    "TR-MINE-2025-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      }
+    ],
     "TR-MINE-2026-0001": [
+      {
+        "assertion_status": "reported",
+        "code": "coal_unspecified",
+        "label_en": "coal (type not stated)",
+        "label_tr": "kömür (türü belirtilmemiş)",
+        "system": "project_commodity"
+      },
       {
         "assertion_status": "reported",
         "code": "roof_or_ground_collapse",
@@ -5033,9 +5362,24 @@ window.MINING_DATA = {
       "status": "pending_human_review",
       "text_en": "Reports of this accident give 7, 8 and 9 deaths. The register publishes 7, from the list article and the news report it cites; the Chamber of Mining Engineers’ journal (2015) gives 8. The toll is marked disputed until a record from the time is read.",
       "text_tr": "Bu kazayla ilgili haberler 7, 8 ve 9 can kaybından söz ediyor. Veritabanı, liste maddesine ve onun dayandığı habere göre 7’yi yayımlıyor; Maden Mühendisleri Odası dergisi (2015) 8 veriyor. O döneme ait bir belge incelenene kadar sayı ihtilaflı olarak işaretli."
+    },
+    {
+      "checked_at": "2026-12-04",
+      "field": "incident_start_datetime",
+      "id": "EV-20261204-01",
+      "public_incident_id": "TR-MINE-2014-0003",
+      "sources": [
+        {
+          "label": "Vikipedi · Türkiye'deki madencilik kazaları listesi (oldid 38077759)",
+          "url": "https://tr.wikipedia.org/w/index.php?title=T%C3%BCrkiye%27deki_madencilik_kazalar%C4%B1_listesi&oldid=38077759"
+        }
+      ],
+      "status": "pending_human_review",
+      "text_en": "This record appears to repeat TR-MINE-1983-0003. Its only source is the list article's entry for July 1983 (Yeniçeltek, firedamp explosion, 5 deaths), the same entry that record cites. The date 29 June 2014 matches the access date printed in that entry's citation, not an accident date. Until a reviewer decides, the record stays published and its 5 deaths are counted.",
+      "text_tr": "Bu kayıt, TR-MINE-1983-0003 kaydını tekrarlıyor görünüyor. Tek kaynağı, liste maddesinin Temmuz 1983 girdisidir (Yeniçeltek, grizu patlaması, 5 ölüm); o kayıt da aynı girdiye dayanıyor. 29 Haziran 2014 tarihi bir kaza tarihi değil, o girdinin kaynakçasındaki erişim tarihidir. Bir incelemeci karar verene kadar kayıt yayında kalıyor ve 5 ölüm toplama dâhil ediliyor."
     }
   ],
-  "export_timestamp": "2026-12-03T13:55:50Z",
+  "export_timestamp": "2026-12-04T08:58:37Z",
   "hazard_matrix": {
     "bands": [
       {
@@ -8289,7 +8633,7 @@ window.MINING_DATA = {
   },
   "pipeline": {
     "claims_awaiting_review": 5,
-    "claims_total": 646,
+    "claims_total": 691,
     "decisions_delegated": 138,
     "decisions_restored": 271,
     "decisions_total": 411,
@@ -30691,7 +31035,7 @@ window.MINING_DATA = {
       ]
     }
   ],
-  "schema_version": "006",
+  "schema_version": "007",
   "sites": [
     {
       "commodity_code": "coal",
@@ -32155,6 +32499,10 @@ window.MINING_DATA = {
         "en": "hard coal",
         "tr": "taş kömürü"
       },
+      "coal_unspecified": {
+        "en": "coal (type not stated)",
+        "tr": "kömür (türü belirtilmemiş)"
+      },
       "cobalt": {
         "en": "cobalt",
         "tr": "kobalt"
@@ -32162,6 +32510,10 @@ window.MINING_DATA = {
       "copper": {
         "en": "copper",
         "tr": "bakır"
+      },
+      "feldspar": {
+        "en": "feldspar",
+        "tr": "feldspat"
       },
       "gold": {
         "en": "gold",
@@ -32178,6 +32530,10 @@ window.MINING_DATA = {
       "lignite": {
         "en": "lignite",
         "tr": "linyit"
+      },
+      "magnesite": {
+        "en": "magnesite",
+        "tr": "manyezit"
       },
       "manganese": {
         "en": "manganese",

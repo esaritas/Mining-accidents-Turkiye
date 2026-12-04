@@ -58,6 +58,25 @@ test('provinces carry the record count as a shade, with no death circles', t => 
     'the sites layer leaves provinces unshaded');
 });
 
+test('by type of mining, each province shows one numbered mark per type, from the sources only', t => {
+  const data = fixture();
+  const first = data.incidents[0].public_incident_id;
+  data.classifications[first].push({ system: 'project_commodity', code: 'chromium',
+    label_en: 'TEST chromium', label_tr: 'TEST krom', assertion_status: 'reported' });
+  const page = boot(t, { data });
+  page.document.querySelector('[data-view="types"]').click();
+  const marks = [...page.document.querySelectorAll('#map .type-badge')];
+  assert.deepEqual(marks.map(m => m.dataset.group).sort(), ['metal', 'unstated'],
+    'a record whose sources name no mineral is shown as type not stated, never guessed');
+  assert.equal(marks.every(m => m.textContent.trim().startsWith('1')), true);
+  assert.equal([...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill).length, 0,
+    'the provinces stay plain so the marks carry the count');
+  assert.match(page.document.getElementById('maplegend').textContent, /Type not stated \(1\)/);
+  assert.equal(new URL(page.window.location.href).searchParams.get('view'), 'types');
+  page.document.querySelector(`[data-id="${first}"]`).click();
+  assert.match(page.document.getElementById('detail-body').textContent, /Type of mining: TEST chromium/);
+});
+
 test('timeline exposes small incidents and policies by year and can focus the map', t => {
   const data = fixture();
   data.policy_events = [{ date: '2099-06-01', kind: 'law', label_en: 'TEST policy',

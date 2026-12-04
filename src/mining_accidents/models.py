@@ -81,6 +81,8 @@ ClassificationSystem = Literal[
     "project_event_mechanism",
     "project_mode_of_harm",
     "project_contributing_condition",
+    "project_environmental_mechanism",
+    "project_commodity",
     "ESAW",
     "ICSE",
     "NACE",

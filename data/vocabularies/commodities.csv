@@ -17,5 +17,8 @@ manganese,manganez,manganese,Manganese ore,,1.1,,
 nickel,nikel,nickel,Nickel ore,,1.1,,
 platinum_group,platin grubu,platinum group,Platinum-group metals,palladium,1.1,,
 salt,tuz,salt,Rock salt and salt pans,kaya tuzu,1.1,,
+coal_unspecified,kömür (türü belirtilmemiş),coal (type not stated),Coal where the source does not say hard coal or lignite,kömür ocağı,1.2,,
+feldspar,feldspat,feldspar,Feldspar,,1.2,,
+magnesite,manyezit,magnesite,Magnesite,,1.2,,
 unknown,bilinmiyor,unknown,Commodity not determinable from sources,,1.0,,
 other,diğer,other,Commodity outside listed categories,,1.0,,label carried in commodity_label
