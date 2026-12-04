@@ -5511,7 +5511,7 @@ window.MINING_DATA = {
       "text_tr": "Bu kayıt, TR-MINE-1983-0003 kaydını tekrarlıyor görünüyor. Tek kaynağı, liste maddesinin Temmuz 1983 girdisidir (Yeniçeltek, grizu patlaması, 5 ölüm); o kayıt da aynı girdiye dayanıyor. 29 Haziran 2014 tarihi bir kaza tarihi değil, o girdinin kaynakçasındaki erişim tarihidir. Bir incelemeci karar verene kadar kayıt yayında kalıyor ve 5 ölüm toplama dâhil ediliyor."
     }
   ],
-  "export_timestamp": "2026-12-04T09:35:25Z",
+  "export_timestamp": "2026-12-04T09:45:16Z",
   "hazard_matrix": {
     "bands": [
       {

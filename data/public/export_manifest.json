@@ -1,6 +1,6 @@
 {
   "db_schema_version": "007",
-  "export_timestamp": "2026-12-04T09:35:25Z",
+  "export_timestamp": "2026-12-04T09:45:16Z",
   "file_sha256": {
     "datapackage.json": "6b860d38c4f9c5c9554d7df4c500a93cd89fe2d2a4cc080bdd87d99d36af83c9",
     "environmental_classifications.csv": "4d22793bc250f0570d3e9b7bc78de049009acd8608ccdb51ee8f99563f156cfc",
@@ -15,9 +15,9 @@
     "incidents.json": "fc1b45e45532c3ec30a7348bf2b7567b7a1a5688520c983b0256fbbfd4cf4efd",
     "merged_id_redirects.csv": "02e62e86f4f8e1a23dea9ee354def04c0d827bccd8f490ed9421821873157215",
     "sources.csv": "1b086c110341818126c331b9f2419bca9d27414c4b6929eb54cf027dfd6ca5f0",
-    "validation_report.json": "47ffee65796473918cc5d550ec243e11d2b3c238d9139cb025890ff3e4bdd02e"
+    "validation_report.json": "a4463ebf84e8fe91e58264e1e84316a8efdd27faa73c9e036b70533e1da48d8d"
   },
-  "git_commit": "0021e9b246d024ec566906ae4c5b2ca4ea38f36d",
+  "git_commit": "6488cb44238217060a0532bf22dc2a5952eb0294",
   "quality_findings": {
     "critical": 0,
     "warning": 22

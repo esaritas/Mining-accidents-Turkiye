@@ -67,9 +67,25 @@ test('mines and companies: each record sits once, under its mine, else its compa
     label_en: 'TEST hard coal', label_tr: 'TEST taş kömürü', assertion_status: 'reported' });
   const page = boot(t, { data });
   page.document.querySelector('[data-view="mines"]').click();
-  const marks = [...page.document.querySelectorAll('#map .unit-mark')];
-  assert.deepEqual(marks.map(m => m.dataset.unit).sort(),
-    ['TEST-A|mine:TEST-site-A', 'TEST-B|company:TEST Madencilik A.Ş.']);
+  // Closed: one bubble per province, nothing else.
+  const bubbles = [...page.document.querySelectorAll('#map .prov-bubble')];
+  assert.deepEqual(bubbles.map(b => b.dataset.bubble).sort(), ['TEST-A', 'TEST-B']);
+  assert.equal(page.document.querySelectorAll('#map .unit-mark').length, 0);
+  // A click opens one bubble into its mine or company, named.
+  page.document.querySelector('#map [data-bubble="TEST-B"]').dispatchEvent(
+    new page.window.MouseEvent('click', { bubbles: true }));
+  let marks = [...page.document.querySelectorAll('#map .unit-mark')];
+  assert.deepEqual(marks.map(m => m.dataset.unit), ['TEST-B|company:TEST Madencilik A.Ş.']);
+  assert.match(marks[0].textContent, /TEST Madencilik A\.Ş\./);
+  assert.equal(page.document.querySelector('#map [data-bubble="TEST-B"]').getAttribute('aria-expanded'), 'true');
+  // A click on the centre closes it again.
+  page.document.querySelector('#map [data-bubble="TEST-B"]').dispatchEvent(
+    new page.window.MouseEvent('click', { bubbles: true }));
+  assert.equal(page.document.querySelectorAll('#map .unit-mark').length, 0);
+  // A row in the list opens its bubble.
+  page.document.querySelector('[data-unit-focus="TEST-A|mine:TEST-site-A"]').click();
+  marks = [...page.document.querySelectorAll('#map .unit-mark')];
+  assert.deepEqual(marks.map(m => m.dataset.unit), ['TEST-A|mine:TEST-site-A']);
   assert.equal(page.document.querySelectorAll('#map .svg-site').length, 0,
     'only mines with an accident are drawn in this view');
   assert.equal([...page.document.querySelectorAll('#map .tr-prov')].filter(p => p.style.fill).length, 0);

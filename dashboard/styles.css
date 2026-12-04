@@ -361,6 +361,23 @@
   .unit-mark.is-hover path, .unit-mark.is-hover rect, .unit-mark.is-hover circle,
   .unit-mark:focus-visible path, .unit-mark:focus-visible rect, .unit-mark:focus-visible circle {
     stroke:var(--ink-1); stroke-width:2.6; }
+  /* A province's bubble, and the ring it opens into. */
+  .prov-bubble { cursor:pointer; }
+  .prov-bubble circle { fill:var(--loss); stroke:#fff; stroke-width:2; }
+  .prov-bubble text { font:700 11px system-ui,sans-serif; fill:#fff; pointer-events:none; }
+  .prov-bubble.is-open circle { fill:var(--ink-1); }
+  .prov-bubble.is-open text { font-size:14px; }
+  .prov-bubble.is-faded { opacity:.25; }
+  .prov-bubble:focus { outline:none; }
+  .prov-bubble.is-hover circle, .prov-bubble:focus-visible circle { stroke:var(--ink-1); stroke-width:3; }
+  .prov-bubble.is-open.is-hover circle, .prov-bubble.is-open:focus-visible circle { stroke:var(--loss); }
+  .ring-halo { fill:#fff; fill-opacity:.82; stroke:var(--grid); stroke-width:1; pointer-events:none; }
+  .ring-title { font:700 12px system-ui,sans-serif; fill:var(--ink-2); pointer-events:none; }
+  .ring-line { stroke:var(--ink-muted); stroke-width:1; pointer-events:none; }
+  .ring-label { font:600 12px system-ui,sans-serif; fill:var(--ink-1); paint-order:stroke;
+    stroke:#fff; stroke-width:3.5px; stroke-linejoin:round; pointer-events:none; }
+  .unit-mark .ring-label { font:600 12px system-ui,sans-serif; fill:var(--ink-1); stroke:#fff;
+    stroke-width:3.5px; }
   .map-summary h4 { margin:14px 0 4px; font:600 12px/1.4 system-ui,sans-serif; color:var(--ink-2); }
   .map-summary .mc-list { max-height:460px; overflow-y:auto; }
   .map-summary .note { font-size:12px; color:var(--ink-muted); }

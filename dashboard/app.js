@@ -687,6 +687,18 @@
     `<span lang="tr">${html(c.name)}</span> <span class="t-meta">${c.roles.map(r => html(roleLabel(r))).join(", ")}</span>`)
     .join("<br>");
   let currentUnits = new Map();
+  let openBubble = "", lastMapArgs = null, autoOpened = "", quietFocus = false;
+  function toggleBubble(code, focusUnit) {
+    openBubble = openBubble === code && !focusUnit ? "" : code;
+    if (lastMapArgs) renderSvgMap(...lastMapArgs);
+    const el = focusUnit
+      ? [...document.querySelectorAll("#map [data-unit]")].find(m => m.dataset.unit === focusUnit)
+      : [...document.querySelectorAll("#map [data-bubble]")].find(m => m.dataset.bubble === code);
+    // Keyboard focus follows the bubble, but its tooltip would cover the ring.
+    quietFocus = !focusUnit;
+    if (el) el.focus();
+    quietFocus = false;
+  }
   function unitTipHtml(code, u) {
     const rows = u.records.slice()
       .sort((a, b) => (b.incident_start_datetime || "").localeCompare(a.incident_start_datetime || ""))
@@ -765,41 +777,61 @@
         `<circle class="hit" cx="${x}" cy="${y}" r="13"></circle>` +
         `${siteSymbol(x, y, list)}<title>${html(label)}</title></g>`);
     }
-    // Mines and companies: one numbered mark per unit, in a small grid on the
-    // province, three to a row. The provinces with the most units are placed
-    // first; a later group that would touch one already placed moves by one
-    // mark's width until it is clear, so no number is ever covered.
+    // Mines and companies: one bubble per province with the number of its
+    // records. Clicking a bubble opens it: the mines and companies behind it
+    // spread out in a ring, each named and joined to the centre by a thin
+    // line. One bubble is open at a time; while it is open the others fade so
+    // the ring can lie over them.
     currentUnits = new Map();
-    const placed = [];
-    const touches = box => placed.some(b =>
-      box[0] < b[2] + 2 && box[2] + 2 > b[0] && box[1] < b[3] + 2 && box[3] + 2 > b[1]);
-    const groups = minesView ? [...stats].filter(([code, e]) => GEO.anchors[code] && e.records)
-      .map(([code, e]) => [code, unitsOf(e.all)]).sort((x, y) => y[1].length - x[1].length) : [];
-    for (const [code, units] of groups) {
-      const a = GEO.anchors[code], step = 26;
-      const perRow = Math.min(3, units.length), rows = Math.ceil(units.length / perRow);
-      const cell = k => {
-        const row = Math.floor(k / perRow), inRow = Math.min(perRow, units.length - row * perRow);
-        return [((k % perRow) - (inRow - 1) / 2) * step, (row - (rows - 1) / 2) * step];
-      };
-      const shifts = [[0, 0], [0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [0, 2], [1, -1],
-        [-1, -1], [2, 0], [-2, 0], [0, 3]].map(([dx, dy]) => [dx * step, dy * step]);
-      const boxesAt = ([dx, dy]) => units.map((_, k) => {
-        const [cx, cy] = cell(k), x = a[0] + cx + dx, y = a[1] + cy + dy;
-        return [x - 12, y - 12, x + 12, y + 12];
-      });
-      const shift = shifts.find(s => !boxesAt(s).some(touches)) || [0, 0];
+    lastMapArgs = [fi, fs];
+    // Choosing a province opens its bubble once; the reader can still close it.
+    if (minesView && state.province !== autoOpened) {
+      autoOpened = state.province;
+      if (state.province && stats.get(state.province)?.records) openBubble = state.province;
+    }
+    if (!minesView || (openBubble && !stats.get(openBubble)?.records)) openBubble = "";
+    const ring = [];
+    if (minesView) for (const [code, e] of stats) {
+      const a = GEO.anchors[code];
+      if (!a || !e.records) continue;
+      const units = unitsOf(e.all);
+      units.forEach(u => currentUnits.set(`${code}|${u.key}`, { code, unit: u }));
+      const isOpen = code === openBubble;
+      const label = `${provinceName(code)}: ${tf("sum_records", { n: e.records })}. ${t(isOpen ? "mc_close" : "mc_open")}`;
+      const bubble = `<g class="prov-bubble${isOpen ? " is-open" : ""}${openBubble && !isOpen ? " is-faded" : ""}" ` +
+        `data-bubble="${html(code)}" tabindex="0" role="button" aria-expanded="${isOpen}" aria-label="${html(label)}">` +
+        `<circle cx="${a[0]}" cy="${a[1]}" r="${isOpen ? 9 : 12}"></circle>` +
+        `<text x="${a[0]}" y="${a[1] + 4}" text-anchor="middle">${isOpen ? "×" : e.records}</text>` +
+        `<title>${html(label)}</title></g>`;
+      boxes.push([a[0] - 12, a[1] - 12, a[0] + 12, a[1] + 12]);
+      if (!isOpen) { marks.push(bubble); continue; }
+      // The ring: wide enough that marks never touch, kept inside the map.
+      const R = Math.max(54, (units.length * 34) / (2 * Math.PI));
+      const cx = Math.min(Math.max(a[0], R + 6), GEO.W - R - 6);
+      const cy = Math.min(Math.max(a[1], R + 14), GEO.H - R - 14);
+      const parts2 = [];
       units.forEach((u, k) => {
-        const [cx, cy] = cell(k), x = a[0] + cx + shift[0], y = a[1] + cy + shift[1];
-        placed.push([x - 12, y - 12, x + 12, y + 12]);
+        const ang = -Math.PI / 2 + (2 * Math.PI * k) / units.length;
+        const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
         const id = `${code}|${u.key}`;
-        currentUnits.set(id, { code, unit: u });
-        const label = `${u.title}, ${provinceName(code)}: ${tf("mc_records", { n: u.records.length, d: fmt.format(u.deaths) })}`;
-        boxes.push([x - 12, y - 12, x + 12, y + 12]);
-        marks.push(`<g class="unit-mark unit-${u.kind}${u.group === "unstated" ? " unstated" : ""}" ` +
-          `data-prov="${html(code)}" data-unit="${html(id)}" tabindex="0" role="button" aria-label="${html(label)}">` +
-          `${unitSymbol(u, x, y)}<title>${html(label)}</title></g>`);
+        const name = u.kind === "none" ? t("mk_none_short") : u.title;
+        const short = name.length > 26 ? name.slice(0, 25) + "…" : name;
+        const right = Math.cos(ang) >= -0.01;
+        const lx = x + (right ? 16 : -16);
+        const aria = `${u.title}, ${provinceName(code)}: ${tf("mc_records", { n: u.records.length, d: fmt.format(u.deaths) })}`;
+        parts2.push(`<line class="ring-line" x1="${a[0]}" y1="${a[1]}" x2="${x}" y2="${y}"></line>`);
+        ring.push(`<g class="unit-mark unit-${u.kind}${u.group === "unstated" ? " unstated" : ""}" ` +
+          `data-unit="${html(id)}" tabindex="0" role="button" aria-label="${html(aria)}">` +
+          `${unitSymbol(u, x, y)}` +
+          `<text class="ring-label" x="${lx}" y="${y + 4}" text-anchor="${right ? "start" : "end"}"` +
+          `${u.kind === "none" ? "" : ' lang="tr"'}>${html(short)}</text><title>${html(aria)}</title></g>`);
       });
+      ring.unshift(`<circle class="ring-halo" cx="${cx}" cy="${cy}" r="${R + 22}"></circle>`, ...parts2);
+      const title = `${provinceName(code)} · ${tf("sum_records", { n: e.records })}`;
+      const half = title.length * 3.6;
+      const tx = Math.min(Math.max(cx, half - 12), GEO.W + 12 - half);
+      ring.push(`<text class="ring-title" x="${tx}" y="${cy + R + 15}" text-anchor="middle">${html(title)}</text>`);
+      ring.push(bubble);
     }
     // Environmental records are never red: on this map red means a person
     // died, and these records count no deaths. A record with no coordinates
@@ -826,8 +858,8 @@
     // name; fewer legible names beat more unreadable ones.
     if (showAcc) {
       const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
-      const ordered = [...stats].filter(([code, e]) =>
-        GEO.anchors[code] && (code === state.province || e.records >= REC_BREAKS[2]))
+      const ordered = [...stats].filter(([code, e]) => GEO.anchors[code] &&
+        !(minesView && code === openBubble) && (code === state.province || e.records >= REC_BREAKS[2]))
         .sort((a, b) => (b[0] === state.province) - (a[0] === state.province) || b[1].records - a[1].records);
       for (const [code] of ordered) {
         const a = GEO.anchors[code], label = provinceName(code), half = label.length * 3.7 + 6;
@@ -840,7 +872,7 @@
         marks.push(`<text class="map-label" x="${x}" y="${y}" text-anchor="middle">${html(label)}</text>`);
       }
     }
-    el.innerHTML = `<svg viewBox="-20 -20 ${GEO.W + 40} ${GEO.H + 60}" role="group" aria-label="${t("aria_map")}">${parts.join("")}${marks.join("")}</svg>`;
+    el.innerHTML = `<svg viewBox="-20 -20 ${GEO.W + 40} ${GEO.H + 60}" role="group" aria-label="${t("aria_map")}">${parts.join("")}${marks.join("")}${ring.join("")}</svg>`;
     bindMapInteraction(el, stats, byId, fs);
     renderMapLegend(fs, fi);
     renderMapSummary(fi, fs);
@@ -900,8 +932,8 @@
     host.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.open)));
     if (state.layer !== "sites" && state.view === "mines") host.innerHTML = mineListHtml();
     host.querySelectorAll("[data-unit-focus]").forEach(b => b.addEventListener("click", () => {
-      const mark = document.querySelector(`#map [data-unit="${CSS.escape(b.dataset.unitFocus)}"]`);
-      if (mark) mark.focus();
+      const id = b.dataset.unitFocus;
+      toggleBubble(id.split("|")[0], id);
     }));
     if (state.layer === "sites") host.innerHTML = "";
     const breakdown = document.getElementById("site-breakdown");
@@ -966,9 +998,17 @@
             : "") +
           `<div class="t-meta">${html(i.public_incident_id)} · ${t("loc_approx")}</div>`;
       }
+      if (hit.dataset.unit && currentUnits.has(hit.dataset.unit)) {
+        const { code: unitCode, unit } = currentUnits.get(hit.dataset.unit);
+        return unitTipHtml(unitCode, unit);
+      }
+      if (hit.dataset.bubble) {
+        const e = stats.get(hit.dataset.bubble);
+        return `<div class="t-title">${html(provinceName(hit.dataset.bubble))}</div>` +
+          `<div>${tf("prov_lost", { d: fmt.format(e.deaths), n: e.records })}</div>` +
+          `<div class="t-meta">${t(hit.dataset.bubble === openBubble ? "mc_close" : "mc_open")}</div>`;
+      }
       const code = hit.dataset.prov;
-      if (hit.dataset.unit && currentUnits.has(hit.dataset.unit))
-        return unitTipHtml(code, currentUnits.get(hit.dataset.unit).unit);
       return provinceTipHtml(code, stats.get(code));
     };
 
@@ -991,7 +1031,7 @@
       tip.style.display = "none";
       svgEl.querySelectorAll(".is-hover").forEach(n => n.classList.remove("is-hover"));
     };
-    const SEL = ".mark-wrap, .unit-mark, .svg-site, .svg-env, .tr-prov";
+    const SEL = ".mark-wrap, .prov-bubble, .unit-mark, .svg-site, .svg-env, .tr-prov";
 
     svgEl.addEventListener("mousemove", ev => {
       if (tipPinned) return;
@@ -1008,7 +1048,8 @@
       // shut the tooltip we just opened. Keep the event to ourselves.
       ev.stopPropagation();
       const hit = ev.target.closest(SEL);
-      if (!hit) { hide(); return; }
+      if (!hit) { hide(); if (openBubble) toggleBubble(openBubble); return; }
+      if (hit.dataset.bubble) { hide(); toggleBubble(hit.dataset.bubble); return; }
       const box = hit.getBoundingClientRect();
       tipPinned = true;
       show(hit, ev.clientX || box.left + box.width / 2, ev.clientY || box.top + box.height / 2);
@@ -1020,6 +1061,7 @@
       const hit = ev.target.closest(SEL);
       if (!hit) return;
       ev.preventDefault();
+      if (hit.dataset.bubble) { hide(); toggleBubble(hit.dataset.bubble); return; }
       const box = hit.getBoundingClientRect();
       tipPinned = true;
       show(hit, box.left + box.width / 2, box.top + box.height / 2);
@@ -1028,13 +1070,15 @@
     });
     svgEl.addEventListener("focusin", ev => {
       const hit = ev.target.closest(SEL);
-      if (!hit || tipPinned) return;
+      if (!hit || tipPinned || quietFocus) return;
       const box = hit.getBoundingClientRect();
       show(hit, box.left + box.width / 2, box.top + box.height / 2);
     });
   }
   document.addEventListener("keydown", ev => {
     if (ev.key === "Escape") {
+      // Escape closes the record panel first when it is open.
+      if (openBubble && document.getElementById("detail")?.hidden !== false) toggleBubble(openBubble);
       tipPinned = false;
       const tip = document.getElementById("map-tip");
       if (tip) tip.style.display = "none";
@@ -1085,7 +1129,9 @@
       const colours = MINE_GROUPS.filter(g => counts.has(g)).map(g =>
         `<span><i class="key-badge" style="background:${g === "unstated" ? "#c9ccd1" : GROUP_HEX[g]}"></i>` +
         `${html(mineGroupLabel(g))}</span>`).join("");
-      return `<div class="lg-row lg-types"><span>${t("lg_mines")}</span>${shapes}</div>` +
+      const bubble = `<div class="lg-row lg-types"><span><svg class="lg-sym" viewBox="0 0 16 16" aria-hidden="true">` +
+        `<circle cx="8" cy="8" r="6.5" fill="var(--loss)"></circle></svg>${t("lg_bubble")}</span></div>`;
+      return bubble + `<div class="lg-row lg-types"><span>${t("lg_mines")}</span>${shapes}</div>` +
         `<div class="lg-row lg-types"><span>${t("lg_mine_colour")}</span>${colours}</div>`;
     };
     const accLegend = state.view === "mines" ? shapeKey()

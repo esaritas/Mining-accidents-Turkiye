@@ -6,6 +6,15 @@ semantic versioning once the project reaches a first release.
 
 ## [Unreleased]
 
+### Map bubbles that open into mines and companies (2026-12-04, third change)
+
+- **In "Mines and companies", each province is one red bubble** with its
+  number of accident records. Clicking it opens a ring around it: one named,
+  numbered mark per mine the sources name, per company named where the mine is
+  not identified, and one for records naming neither. The other bubbles fade
+  while one is open; the centre, empty map or Escape closes it. A row in the
+  list beside the map opens its bubble. Works by keyboard and touch.
+
 ### Accidents by mine and company (2026-12-04, second change)
 
 - **"Mines and companies" replaces "By type of mining" on the map.** In each
